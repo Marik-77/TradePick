@@ -85,7 +85,10 @@ struct AddTradeView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                AppTheme.background.ignoresSafeArea()
+                AppTheme.background
+                    .ignoresSafeArea()
+                    .contentShape(Rectangle())
+                    .onTapGesture(perform: dismissKeyboard)
 
                 VStack(spacing: 20) {
                     entryKindPicker
@@ -164,7 +167,9 @@ struct AddTradeView: View {
                         }
                     }
 
-                    Spacer()
+                    Spacer(minLength: 0)
+                        .contentShape(Rectangle())
+                        .onTapGesture(perform: dismissKeyboard)
                 }
                 .padding(24)
             }
@@ -177,6 +182,12 @@ struct AddTradeView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(preferences.t(.cancel)) { dismiss() }
                         .foregroundStyle(AppTheme.secondaryText)
+                }
+
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button(preferences.t(.done), action: dismissKeyboard)
+                        .foregroundStyle(AppTheme.accentGreen)
                 }
             }
         }
@@ -284,12 +295,17 @@ struct AddTradeView: View {
         }
     }
 
+    private func dismissKeyboard() {
+        focusedField = nil
+    }
+
     private func saveTrade() {
         guard
             let closeDate = parsedCloseDate,
             let profitLoss = resolvedProfitLoss
         else { return }
 
+        dismissKeyboard()
         let isBalanceAdjustment = entryKind != .trade
         onSave(resolvedTicker, closeDate, profitLoss, selectedStrategy, isBalanceAdjustment)
         dismiss()

@@ -434,50 +434,57 @@ struct TradesListView: View {
             if trades.isEmpty {
                 emptyState
             } else {
-                List {
-                    ForEach(trades) { trade in
-                        Button {
-                            onEdit(trade)
-                        } label: {
-                            TradeTableRow(trade: trade)
-                        }
-                        .buttonStyle(.plain)
-                        .listRowBackground(AppTheme.cardBackground)
-                        .listRowSeparatorTint(AppTheme.background)
-                        .contextMenu {
-                            Button(preferences.t(.edit)) {
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        ForEach(trades) { trade in
+                            Button {
                                 onEdit(trade)
+                            } label: {
+                                TradeTableRow(trade: trade)
+                                    .frame(maxWidth: .infinity)
                             }
-                            Button(preferences.t(.delete), role: .destructive) {
-                                withAnimation {
-                                    tradeService.deleteTrade(trade)
+                            .buttonStyle(.plain)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(AppTheme.cardBackground)
+                            .contextMenu {
+                                Button(preferences.t(.edit)) {
+                                    onEdit(trade)
+                                }
+                                Button(preferences.t(.delete), role: .destructive) {
+                                    withAnimation {
+                                        tradeService.deleteTrade(trade)
+                                    }
                                 }
                             }
+
+                            Rectangle()
+                                .fill(AppTheme.background)
+                                .frame(height: 1)
                         }
                     }
-                    .onDelete(perform: deleteTrades)
+                    .frame(maxWidth: .infinity)
                 }
-                .listStyle(.plain)
-                .scrollContentBackground(.hidden)
+                .scrollIndicators(.hidden)
             }
         }
     }
 
     private var tableHeader: some View {
-        HStack {
-            Text(preferences.t(.ticker))
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-            Text(preferences.t(.closeDate))
-                .frame(width: 100, alignment: .center)
-
-            Text(preferences.t(.profitLoss))
-                .frame(width: 90, alignment: .trailing)
-        }
+        TradeListRowContainer(
+            ticker: {
+                Text(preferences.t(.ticker))
+            },
+            date: {
+                Text(preferences.t(.closeDate))
+            },
+            amount: {
+                Text(preferences.t(.profitLoss))
+            }
+        )
         .font(.caption.weight(.semibold))
         .foregroundStyle(AppTheme.secondaryText)
         .textCase(.uppercase)
-        .padding(.horizontal, 20)
+        .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
         .background(AppTheme.background)
     }
@@ -491,13 +498,36 @@ struct TradesListView: View {
         .foregroundStyle(AppTheme.secondaryText)
         .frame(maxHeight: .infinity)
     }
+}
 
-    private func deleteTrades(at offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                tradeService.deleteTrade(trades[index])
-            }
+private enum TradeRowLayout {
+    static let tickerWidth: CGFloat = 90
+    static let dateWidth: CGFloat = 80
+    static let columnSpacing: CGFloat = 8
+    static let horizontalInset: CGFloat = 20
+}
+
+private struct TradeListRowContainer<Ticker: View, Date: View, Amount: View>: View {
+    @ViewBuilder let ticker: Ticker
+    @ViewBuilder let date: Date
+    @ViewBuilder let amount: Amount
+
+    var body: some View {
+        HStack(spacing: TradeRowLayout.columnSpacing) {
+            ticker
+                .frame(width: TradeRowLayout.tickerWidth, alignment: .leading)
+                .layoutPriority(0)
+
+            date
+                .frame(width: TradeRowLayout.dateWidth, alignment: .center)
+                .layoutPriority(0)
+
+            amount
+                .frame(maxWidth: .infinity, alignment: .center)
+                .layoutPriority(1)
         }
+        .padding(.horizontal, TradeRowLayout.horizontalInset)
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -511,23 +541,30 @@ struct TradeTableRow: View {
     }
 
     var body: some View {
-        HStack {
-            Text(trade.displayTicker(using: preferences))
-                .font(.body.weight(.medium))
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-            Text(trade.closeDate, format: .dateTime.day().month(.abbreviated))
-                .font(.subheadline)
-                .foregroundStyle(AppTheme.secondaryText)
-                .frame(width: 100, alignment: .center)
-
-            Text(CurrencyFormatter.formatSigned(trade.profitLoss, currency: preferences.currency))
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(profitLossColor)
-                .frame(width: 90, alignment: .trailing)
-        }
-        .padding(.vertical, 4)
+        TradeListRowContainer(
+            ticker: {
+                Text(trade.displayTicker(using: preferences))
+                    .font(.body.weight(.medium))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
+            },
+            date: {
+                Text(trade.closeDate, format: .dateTime.day().month(.abbreviated))
+                    .font(.subheadline)
+                    .foregroundStyle(AppTheme.secondaryText)
+                    .lineLimit(1)
+            },
+            amount: {
+                Text(CurrencyFormatter.formatSigned(trade.profitLoss, currency: preferences.currency))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(profitLossColor)
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+        )
+        .padding(.vertical, 12)
         .contentShape(Rectangle())
     }
 }

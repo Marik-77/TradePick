@@ -322,28 +322,31 @@ private struct DayTradeRow: View {
     }
 
     var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(trade.displayTicker(using: preferences))
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.white)
+        HStack(spacing: 8) {
+            Text(trade.displayTicker(using: preferences))
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+                .frame(width: 90, alignment: .leading)
+                .layoutPriority(0)
 
-                if trade.isBalanceAdjustment {
-                    Text(preferences.t(.balanceAdjustment))
-                        .font(.caption)
-                        .foregroundStyle(AppTheme.secondaryText)
-                } else {
-                    Text(preferences.t(trade.tradeStrategy.l10nKey))
-                        .font(.caption)
-                        .foregroundStyle(AppTheme.secondaryText)
-                }
-            }
-
-            Spacer()
+            Text(trade.closeDate, format: .dateTime.day().month(.abbreviated))
+                .font(.subheadline)
+                .foregroundStyle(AppTheme.secondaryText)
+                .lineLimit(1)
+                .frame(width: 72, alignment: .center)
+                .layoutPriority(0)
 
             Text(CurrencyFormatter.formatSigned(trade.profitLoss, currency: preferences.currency))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(profitLossColor)
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .padding(.trailing, 12)
+                .layoutPriority(1)
         }
         .padding(.vertical, 4)
     }
