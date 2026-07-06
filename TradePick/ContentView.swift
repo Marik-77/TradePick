@@ -13,16 +13,17 @@ struct ContentView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Group {
-                switch navigation.selectedTab {
-                case .journal:
-                    JournalHomeView()
-                case .stats:
-                    StatsView()
-                case .calendar:
-                    HeatmapScreenView()
-                }
+            TabView(selection: $navigation.selectedTab) {
+                JournalHomeView()
+                    .tag(MainTab.journal)
+
+                StatsView()
+                    .tag(MainTab.stats)
+
+                HeatmapScreenView()
+                    .tag(MainTab.calendar)
             }
+            .tabViewStyle(.page(indexDisplayMode: .never))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             AppTabBar()
@@ -56,19 +57,27 @@ private struct JournalHomeView: View {
         CurrencyFormatter.symbol(for: preferences.currency)
     }
 
-    private var monthProfitLoss: Double {
+    private var tradesInSelectedMonth: [Trade] {
         let calendar = Calendar.current
         let components = calendar.dateComponents([.year, .month], from: selectedMonth)
         guard
             let startOfMonth = calendar.date(from: components),
             let endOfMonth = calendar.date(byAdding: .month, value: 1, to: startOfMonth)
         else {
-            return 0
+            return []
         }
 
-        return allTrades
-            .filter { $0.closeDate >= startOfMonth && $0.closeDate < endOfMonth }
+        return allTrades.filter { $0.closeDate >= startOfMonth && $0.closeDate < endOfMonth }
+    }
+
+    private var monthTradingProfitLoss: Double {
+        tradesInSelectedMonth
+            .filter { !$0.isBalanceAdjustment }
             .reduce(0) { $0 + $1.profitLoss }
+    }
+
+    private var monthBalanceChange: Double {
+        tradesInSelectedMonth.reduce(0) { $0 + $1.profitLoss }
     }
 
     private var startingBalance: Double {
@@ -76,7 +85,7 @@ private struct JournalHomeView: View {
     }
 
     private var currentBalance: Double {
-        startingBalance + monthProfitLoss
+        startingBalance + monthBalanceChange
     }
 
     var body: some View {
@@ -129,13 +138,14 @@ private struct JournalHomeView: View {
             .appEnvironment()
         }
         .sheet(isPresented: $showAddTrade) {
-            AddTradeView { ticker, closeDate, profitLoss, strategy in
+            AddTradeView { ticker, closeDate, profitLoss, strategy, isBalanceAdjustment in
                 withAnimation {
                     tradeService.addTrade(
                         ticker: ticker,
                         closeDate: closeDate,
                         profitLoss: profitLoss,
-                        strategy: strategy
+                        strategy: strategy,
+                        isBalanceAdjustment: isBalanceAdjustment
                     )
                     selectedMonth = closeDate
                 }
@@ -145,14 +155,15 @@ private struct JournalHomeView: View {
         .sheet(item: $editingTrade) { trade in
             AddTradeView(
                 trade: trade,
-                onSave: { ticker, closeDate, profitLoss, strategy in
+                onSave: { ticker, closeDate, profitLoss, strategy, isBalanceAdjustment in
                     withAnimation {
                         tradeService.updateTrade(
                             trade,
                             ticker: ticker,
                             closeDate: closeDate,
                             profitLoss: profitLoss,
-                            strategy: strategy
+                            strategy: strategy,
+                            isBalanceAdjustment: isBalanceAdjustment
                         )
                         selectedMonth = closeDate
                     }
@@ -184,7 +195,7 @@ private struct JournalHomeView: View {
             }
             refreshBalanceFieldDisplay()
         }
-        .onChange(of: monthProfitLoss) { _, _ in
+        .onChange(of: monthBalanceChange) { _, _ in
             guard !isBalanceFieldFocused else { return }
             refreshBalanceFieldDisplay()
         }
@@ -211,15 +222,15 @@ private struct JournalHomeView: View {
                     isFocused: $isBalanceFieldFocused
                 )
 
-                if !isBalanceFieldFocused, monthProfitLoss != 0 {
+                if !isBalanceFieldFocused, monthTradingProfitLoss != 0 {
                     Text(
                         String(
                             format: preferences.t(.balanceFromTrades),
-                            CurrencyFormatter.formatSigned(monthProfitLoss, currency: preferences.currency)
+                            CurrencyFormatter.formatSigned(monthTradingProfitLoss, currency: preferences.currency)
                         )
                     )
                     .font(.caption2)
-                    .foregroundStyle(monthProfitLoss >= 0 ? AppTheme.profitGreen : AppTheme.lossRed)
+                    .foregroundStyle(monthTradingProfitLoss >= 0 ? AppTheme.profitGreen : AppTheme.lossRed)
                 }
             }
 
@@ -501,7 +512,7 @@ struct TradeTableRow: View {
 
     var body: some View {
         HStack {
-            Text(trade.ticker)
+            Text(trade.displayTicker(using: preferences))
                 .font(.body.weight(.medium))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity, alignment: .leading)

@@ -35,6 +35,12 @@ enum L10nKey {
     case deleteTradeMessage
     case datePlaceholder
     case profitLossPlaceholder
+    case entryTypeTrade
+    case entryTypeDeposit
+    case entryTypeWithdrawal
+    case amount
+    case balanceAdjustment
+    case toggleSign
     case loginSubtitle
     case settingsTitle
     case account
@@ -153,6 +159,12 @@ enum L10n {
         case .deleteTradeMessage: "Это действие нельзя отменить."
         case .datePlaceholder: "03.07.2026"
         case .profitLossPlaceholder: "150.00 или -50.00"
+        case .entryTypeTrade: "Сделка"
+        case .entryTypeDeposit: "Пополнение"
+        case .entryTypeWithdrawal: "Вывод"
+        case .amount: "Сумма"
+        case .balanceAdjustment: "Корректировка баланса"
+        case .toggleSign: "Сменить знак"
         case .loginSubtitle: "Ваш дневник трейдера"
         case .settingsTitle: "Настройки"
         case .account: "Аккаунт"
@@ -229,7 +241,7 @@ enum L10n {
         case .csvErrorMissingColumns: "В файле нет обязательных колонок (ticker, close_date, profit_loss)."
         case .csvErrorExportFailed: "Не удалось экспортировать сделки."
         case .csvErrorImportFailed: "Не удалось импортировать файл."
-        case .csvFormatHint: "Формат: ticker, close_date, profit_loss, strategy"
+        case .csvFormatHint: "Формат: ticker, close_date, profit_loss, strategy, is_balance_adjustment"
         }
     }
 
@@ -262,6 +274,12 @@ enum L10n {
         case .deleteTradeMessage: "This action cannot be undone."
         case .datePlaceholder: "07/03/2026"
         case .profitLossPlaceholder: "150.00 or -50.00"
+        case .entryTypeTrade: "Trade"
+        case .entryTypeDeposit: "Deposit"
+        case .entryTypeWithdrawal: "Withdrawal"
+        case .amount: "Amount"
+        case .balanceAdjustment: "Balance adjustment"
+        case .toggleSign: "Toggle sign"
         case .loginSubtitle: "Your trading journal"
         case .settingsTitle: "Settings"
         case .account: "Account"
@@ -338,7 +356,7 @@ enum L10n {
         case .csvErrorMissingColumns: "Required columns are missing (ticker, close_date, profit_loss)."
         case .csvErrorExportFailed: "Could not export trades."
         case .csvErrorImportFailed: "Could not import the file."
-        case .csvFormatHint: "Format: ticker, close_date, profit_loss, strategy"
+        case .csvFormatHint: "Format: ticker, close_date, profit_loss, strategy, is_balance_adjustment"
         }
     }
 }

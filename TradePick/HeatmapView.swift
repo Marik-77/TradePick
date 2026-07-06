@@ -249,7 +249,9 @@ private struct DayTradesSheet: View {
     let trades: [Trade]
 
     private var dailyTotal: Double {
-        trades.reduce(0) { $0 + $1.profitLoss }
+        trades
+            .filter { !$0.isBalanceAdjustment }
+            .reduce(0) { $0 + $1.profitLoss }
     }
 
     private var dailyTotalColor: Color {
@@ -322,13 +324,19 @@ private struct DayTradeRow: View {
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(trade.ticker)
+                Text(trade.displayTicker(using: preferences))
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.white)
 
-                Text(preferences.t(trade.tradeStrategy.l10nKey))
-                    .font(.caption)
-                    .foregroundStyle(AppTheme.secondaryText)
+                if trade.isBalanceAdjustment {
+                    Text(preferences.t(.balanceAdjustment))
+                        .font(.caption)
+                        .foregroundStyle(AppTheme.secondaryText)
+                } else {
+                    Text(preferences.t(trade.tradeStrategy.l10nKey))
+                        .font(.caption)
+                        .foregroundStyle(AppTheme.secondaryText)
+                }
             }
 
             Spacer()

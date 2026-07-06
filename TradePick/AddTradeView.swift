@@ -8,23 +8,33 @@
 import SwiftUI
 import SwiftData
 
+private enum TradeEntryKind: String, CaseIterable, Identifiable {
+    case trade
+    case deposit
+    case withdrawal
+
+    var id: String { rawValue }
+}
+
 struct AddTradeView: View {
     @Environment(\.dismiss) private var dismiss
     @Bindable private var preferences = AppPreferences.shared
 
     private let trade: Trade?
-    let onSave: (String, Date, Double, TradeStrategy) -> Void
+    let onSave: (String, Date, Double, TradeStrategy, Bool) -> Void
     let onDelete: (() -> Void)?
 
     @State private var ticker: String
     @State private var closeDateText: String
-    @State private var profitLossText: String
+    @State private var amountText: String
+    @State private var isAmountNegative: Bool
     @State private var selectedStrategy: TradeStrategy
+    @State private var entryKind: TradeEntryKind
     @State private var showDeleteConfirmation = false
     @FocusState private var focusedField: Field?
 
     private enum Field {
-        case ticker, closeDate, profitLoss
+        case ticker, closeDate, amount
     }
 
     private var isEditing: Bool { trade != nil }
@@ -38,7 +48,7 @@ struct AddTradeView: View {
 
     init(
         trade: Trade? = nil,
-        onSave: @escaping (String, Date, Double, TradeStrategy) -> Void,
+        onSave: @escaping (String, Date, Double, TradeStrategy, Bool) -> Void,
         onDelete: (() -> Void)? = nil
     ) {
         self.trade = trade
@@ -53,13 +63,22 @@ struct AddTradeView: View {
         if let trade {
             _ticker = State(initialValue: trade.ticker)
             _closeDateText = State(initialValue: formatter.string(from: trade.closeDate))
-            _profitLossText = State(initialValue: String(format: "%.2f", trade.profitLoss))
+            _amountText = State(initialValue: String(format: "%.2f", abs(trade.profitLoss)))
+            _isAmountNegative = State(initialValue: trade.profitLoss < 0)
             _selectedStrategy = State(initialValue: trade.tradeStrategy)
+
+            if trade.isBalanceAdjustment {
+                _entryKind = State(initialValue: trade.profitLoss >= 0 ? .deposit : .withdrawal)
+            } else {
+                _entryKind = State(initialValue: .trade)
+            }
         } else {
             _ticker = State(initialValue: "")
             _closeDateText = State(initialValue: formatter.string(from: Date()))
-            _profitLossText = State(initialValue: "")
+            _amountText = State(initialValue: "")
+            _isAmountNegative = State(initialValue: false)
             _selectedStrategy = State(initialValue: .breakout)
+            _entryKind = State(initialValue: .trade)
         }
     }
 
@@ -69,21 +88,25 @@ struct AddTradeView: View {
                 AppTheme.background.ignoresSafeArea()
 
                 VStack(spacing: 20) {
-                    formField(title: preferences.t(.ticker), placeholder: "AAPL") {
-                        TextField("AAPL", text: $ticker)
-                            .textInputAutocapitalization(.characters)
-                            .autocorrectionDisabled()
-                            .keyboardType(.asciiCapable)
-                            .environment(\.locale, Locale(identifier: "en_US"))
-                            .focused($focusedField, equals: .ticker)
-                            .onChange(of: ticker) { _, newValue in
-                                let filtered = newValue.uppercased().filter {
-                                    $0.isLetter || $0.isNumber || $0 == "."
+                    entryKindPicker
+
+                    if entryKind == .trade {
+                        formField(title: preferences.t(.ticker), placeholder: "AAPL") {
+                            TextField("AAPL", text: $ticker)
+                                .textInputAutocapitalization(.characters)
+                                .autocorrectionDisabled()
+                                .keyboardType(.asciiCapable)
+                                .environment(\.locale, Locale(identifier: "en_US"))
+                                .focused($focusedField, equals: .ticker)
+                                .onChange(of: ticker) { _, newValue in
+                                    let filtered = newValue.uppercased().filter {
+                                        $0.isLetter || $0.isNumber || $0 == "."
+                                    }
+                                    if filtered != newValue {
+                                        ticker = filtered
+                                    }
                                 }
-                                if filtered != newValue {
-                                    ticker = filtered
-                                }
-                            }
+                        }
                     }
 
                     formField(
@@ -96,23 +119,23 @@ struct AddTradeView: View {
                     }
 
                     formField(
-                        title: preferences.t(.profitLoss),
+                        title: entryKind == .trade ? preferences.t(.profitLoss) : preferences.t(.amount),
                         placeholder: preferences.t(.profitLossPlaceholder)
                     ) {
-                        TextField("0.00", text: $profitLossText)
-                            .keyboardType(.decimalPad)
-                            .focused($focusedField, equals: .profitLoss)
+                        amountInputField
                     }
 
-                    formField(title: preferences.t(.strategy)) {
-                        Picker(preferences.t(.strategy), selection: $selectedStrategy) {
-                            ForEach(TradeStrategy.allCases) { strategy in
-                                Text(preferences.t(strategy.l10nKey))
-                                    .tag(strategy)
+                    if entryKind == .trade {
+                        formField(title: preferences.t(.strategy)) {
+                            Picker(preferences.t(.strategy), selection: $selectedStrategy) {
+                                ForEach(TradeStrategy.allCases) { strategy in
+                                    Text(preferences.t(strategy.l10nKey))
+                                        .tag(strategy)
+                                }
                             }
+                            .pickerStyle(.menu)
+                            .tint(AppTheme.accentGreen)
                         }
-                        .pickerStyle(.menu)
-                        .tint(AppTheme.accentGreen)
                     }
 
                     Button(action: saveTrade) {
@@ -173,24 +196,102 @@ struct AddTradeView: View {
         }
     }
 
+    private var entryKindPicker: some View {
+        Picker("", selection: $entryKind) {
+            Text(preferences.t(.entryTypeTrade)).tag(TradeEntryKind.trade)
+            Text(preferences.t(.entryTypeDeposit)).tag(TradeEntryKind.deposit)
+            Text(preferences.t(.entryTypeWithdrawal)).tag(TradeEntryKind.withdrawal)
+        }
+        .pickerStyle(.segmented)
+        .onChange(of: entryKind) { _, newKind in
+            if newKind != .trade {
+                isAmountNegative = false
+            }
+        }
+    }
+
+    private var amountInputField: some View {
+        HStack(spacing: 12) {
+            if entryKind == .trade {
+                Button {
+                    isAmountNegative.toggle()
+                } label: {
+                    Text(isAmountNegative ? "−" : "+")
+                        .font(.title2.weight(.semibold))
+                        .frame(width: 44, height: 44)
+                        .background(
+                            isAmountNegative
+                                ? AppTheme.lossRed.opacity(0.18)
+                                : AppTheme.profitGreen.opacity(0.18)
+                        )
+                        .foregroundStyle(isAmountNegative ? AppTheme.lossRed : AppTheme.profitGreen)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(preferences.t(.toggleSign))
+            }
+
+            TextField("0.00", text: $amountText)
+                .keyboardType(.decimalPad)
+                .focused($focusedField, equals: .amount)
+        }
+    }
+
     private var canSave: Bool {
-        !ticker.trimmingCharacters(in: .whitespaces).isEmpty &&
-        parsedCloseDate != nil &&
-        Double(profitLossText.replacingOccurrences(of: ",", with: ".")) != nil
+        let hasValidAmount = parsedAmount != nil
+        let hasValidDate = parsedCloseDate != nil
+
+        switch entryKind {
+        case .trade:
+            return !ticker.trimmingCharacters(in: .whitespaces).isEmpty && hasValidDate && hasValidAmount
+        case .deposit, .withdrawal:
+            return hasValidDate && hasValidAmount
+        }
     }
 
     private var parsedCloseDate: Date? {
         dateFormatter.date(from: closeDateText.trimmingCharacters(in: .whitespaces))
     }
 
+    private var parsedAmount: Double? {
+        guard let value = Double(amountText.replacingOccurrences(of: ",", with: ".")) else {
+            return nil
+        }
+        return abs(value)
+    }
+
+    private var resolvedProfitLoss: Double? {
+        guard let amount = parsedAmount else { return nil }
+
+        switch entryKind {
+        case .trade:
+            return isAmountNegative ? -amount : amount
+        case .deposit:
+            return amount
+        case .withdrawal:
+            return -amount
+        }
+    }
+
+    private var resolvedTicker: String {
+        switch entryKind {
+        case .trade:
+            return ticker.trimmingCharacters(in: .whitespaces).uppercased()
+        case .deposit:
+            return "DEPOSIT"
+        case .withdrawal:
+            return "WITHDRAW"
+        }
+    }
+
     private func saveTrade() {
         guard
             let closeDate = parsedCloseDate,
-            let profitLoss = Double(profitLossText.replacingOccurrences(of: ",", with: "."))
+            let profitLoss = resolvedProfitLoss
         else { return }
 
-        let trimmedTicker = ticker.trimmingCharacters(in: .whitespaces).uppercased()
-        onSave(trimmedTicker, closeDate, profitLoss, selectedStrategy)
+        let isBalanceAdjustment = entryKind != .trade
+        onSave(resolvedTicker, closeDate, profitLoss, selectedStrategy, isBalanceAdjustment)
         dismiss()
     }
 
@@ -215,7 +316,7 @@ struct AddTradeView: View {
 }
 
 #Preview("Add") {
-    AddTradeView { _, _, _, _ in }
+    AddTradeView { _, _, _, _, _ in }
         .appEnvironment()
 }
 
@@ -226,6 +327,6 @@ struct AddTradeView: View {
         profitLoss: 120.50,
         strategy: .scalping
     )
-    return AddTradeView(trade: trade, onSave: { _, _, _, _ in }, onDelete: {})
+    return AddTradeView(trade: trade, onSave: { _, _, _, _, _ in }, onDelete: {})
         .appEnvironment()
 }

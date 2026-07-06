@@ -75,10 +75,11 @@ enum TradeHeatmapBuilder {
             }
 
             let dayTrades = filterTrades(on: date, calendar: calendar, in: trades)
-            let dailyProfitLoss = dayTrades.reduce(0) { $0 + $1.profitLoss }
+            let tradingTrades = dayTrades.filter { !$0.isBalanceAdjustment }
+            let dailyProfitLoss = tradingTrades.reduce(0) { $0 + $1.profitLoss }
             let result: DayTradingResult
 
-            if dayTrades.isEmpty {
+            if tradingTrades.isEmpty {
                 result = .noTrades
             } else if dailyProfitLoss > 0 {
                 result = .profit(dailyProfitLoss)

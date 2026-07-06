@@ -14,6 +14,7 @@ struct TradeCSVRow {
     let closeDate: Date
     let profitLoss: Double
     let strategy: TradeStrategy
+    let isBalanceAdjustment: Bool
 }
 
 enum TradeCSVError: LocalizedError {
@@ -43,7 +44,7 @@ enum TradeCSVError: LocalizedError {
 }
 
 enum TradeCSVCodec {
-    private static let header = "ticker,close_date,profit_loss,strategy"
+    private static let header = "ticker,close_date,profit_loss,strategy,is_balance_adjustment"
 
     private static let exportDateFormatter: DateFormatter = {
         let formatter = DateFormatter()
@@ -76,7 +77,8 @@ enum TradeCSVCodec {
                 escape(trade.ticker),
                 escape(exportDateFormatter.string(from: trade.closeDate)),
                 escape(String(format: "%.2f", trade.profitLoss)),
-                escape(trade.strategy)
+                escape(trade.strategy),
+                escape(trade.isBalanceAdjustment ? "true" : "false")
             ]
             lines.append(fields.joined(separator: ","))
         }
@@ -140,6 +142,7 @@ enum TradeCSVCodec {
         var closeDate: Int?
         var profitLoss: Int?
         var strategy: Int?
+        var isBalanceAdjustment: Int?
     }
 
     private static func columnIndexes(from headerLine: String) throws -> ColumnMap {
@@ -160,6 +163,8 @@ enum TradeCSVCodec {
                 map.profitLoss = index
             case "strategy", "стратегия":
                 map.strategy = index
+            case "is_balance_adjustment", "balance_adjustment", "isbalanceadjustment":
+                map.isBalanceAdjustment = index
             default:
                 continue
             }
@@ -212,11 +217,22 @@ enum TradeCSVCodec {
             strategy = .breakout
         }
 
+        let isBalanceAdjustment: Bool
+        if let adjustmentIndex = columns.isBalanceAdjustment, adjustmentIndex < fields.count {
+            let rawValue = fields[adjustmentIndex]
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+                .lowercased()
+            isBalanceAdjustment = rawValue == "true" || rawValue == "1" || rawValue == "yes"
+        } else {
+            isBalanceAdjustment = false
+        }
+
         return TradeCSVRow(
             ticker: ticker,
             closeDate: closeDate,
             profitLoss: profitLoss,
-            strategy: strategy
+            strategy: strategy,
+            isBalanceAdjustment: isBalanceAdjustment
         )
     }
 

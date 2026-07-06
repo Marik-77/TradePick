@@ -22,7 +22,8 @@ struct TradeStats {
     let totalTrades: Int
 
     static func compute(from trades: [Trade]) -> TradeStats {
-        let sortedTrades = trades.sorted { $0.closeDate < $1.closeDate }
+        let tradingTrades = trades.filter { !$0.isBalanceAdjustment }
+        let sortedTrades = tradingTrades.sorted { $0.closeDate < $1.closeDate }
         let totalTrades = sortedTrades.count
 
         guard totalTrades > 0 else {

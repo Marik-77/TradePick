@@ -34,4 +34,12 @@ extension Trade {
         get { TradeStrategy(storedValue: strategy) }
         set { strategy = newValue.rawValue }
     }
+
+    @MainActor
+    func displayTicker(using preferences: AppPreferences) -> String {
+        guard isBalanceAdjustment else { return ticker }
+        return profitLoss >= 0
+            ? preferences.t(.entryTypeDeposit)
+            : preferences.t(.entryTypeWithdrawal)
+    }
 }

@@ -20,13 +20,15 @@ final class TradeService {
         ticker: String,
         closeDate: Date,
         profitLoss: Double,
-        strategy: TradeStrategy
+        strategy: TradeStrategy,
+        isBalanceAdjustment: Bool = false
     ) {
         let trade = Trade(
             ticker: ticker,
             closeDate: closeDate,
             profitLoss: profitLoss,
-            strategy: strategy
+            strategy: strategy,
+            isBalanceAdjustment: isBalanceAdjustment
         )
         modelContext.insert(trade)
         saveChanges()
@@ -37,12 +39,14 @@ final class TradeService {
         ticker: String,
         closeDate: Date,
         profitLoss: Double,
-        strategy: TradeStrategy
+        strategy: TradeStrategy,
+        isBalanceAdjustment: Bool = false
     ) {
         trade.ticker = ticker
         trade.closeDate = closeDate
         trade.profitLoss = profitLoss
         trade.tradeStrategy = strategy
+        trade.isBalanceAdjustment = isBalanceAdjustment
         saveChanges()
     }
 
@@ -65,7 +69,8 @@ final class TradeService {
                 ticker: row.ticker,
                 closeDate: row.closeDate,
                 profitLoss: row.profitLoss,
-                strategy: row.strategy
+                strategy: row.strategy,
+                isBalanceAdjustment: row.isBalanceAdjustment
             )
             modelContext.insert(trade)
         }
