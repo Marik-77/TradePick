@@ -1,0 +1,80 @@
+//
+//  TradeService.swift
+//  TradePick
+//
+//  Created by Mark Volkov on 03.07.2026.
+//
+
+import Foundation
+import SwiftData
+
+@MainActor
+final class TradeService {
+    private let modelContext: ModelContext
+
+    init(modelContext: ModelContext) {
+        self.modelContext = modelContext
+    }
+
+    func addTrade(
+        ticker: String,
+        closeDate: Date,
+        profitLoss: Double,
+        strategy: TradeStrategy
+    ) {
+        let trade = Trade(
+            ticker: ticker,
+            closeDate: closeDate,
+            profitLoss: profitLoss,
+            strategy: strategy
+        )
+        modelContext.insert(trade)
+        saveChanges()
+    }
+
+    func updateTrade(
+        _ trade: Trade,
+        ticker: String,
+        closeDate: Date,
+        profitLoss: Double,
+        strategy: TradeStrategy
+    ) {
+        trade.ticker = ticker
+        trade.closeDate = closeDate
+        trade.profitLoss = profitLoss
+        trade.tradeStrategy = strategy
+        saveChanges()
+    }
+
+    func deleteTrade(_ trade: Trade) {
+        modelContext.delete(trade)
+        saveChanges()
+    }
+
+    func fetchAllTrades() throws -> [Trade] {
+        let descriptor = FetchDescriptor<Trade>(
+            sortBy: [SortDescriptor(\.closeDate, order: .reverse)]
+        )
+        return try modelContext.fetch(descriptor)
+    }
+
+    @discardableResult
+    func importTrades(_ rows: [TradeCSVRow]) throws -> Int {
+        for row in rows {
+            let trade = Trade(
+                ticker: row.ticker,
+                closeDate: row.closeDate,
+                profitLoss: row.profitLoss,
+                strategy: row.strategy
+            )
+            modelContext.insert(trade)
+        }
+        saveChanges()
+        return rows.count
+    }
+
+    private func saveChanges() {
+        guard modelContext.hasChanges else { return }
+        try? modelContext.save()
+    }
+}

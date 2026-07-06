@@ -1,0 +1,637 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3E623AE62FF7AE7A00DBE230 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 3E623A912FF7AC8900DBE230 /* FirebaseAuth */; };
+		3E623AE72FF7AE7A00DBE230 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3E623A922FF7AC8900DBE230 /* FirebaseCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3E623A6D2FF7AC8900DBE230 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3E623A552FF7AC8800DBE230 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3E623A5C2FF7AC8800DBE230;
+			remoteInfo = TradePick;
+		};
+		3E623A772FF7AC8900DBE230 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3E623A552FF7AC8800DBE230 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3E623A5C2FF7AC8800DBE230;
+			remoteInfo = TradePick;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		3E623A5D2FF7AC8800DBE230 /* TradePick.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TradePick.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E623A6C2FF7AC8900DBE230 /* TradePickTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TradePickTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E623A762FF7AC8900DBE230 /* TradePickUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TradePickUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		3E5DF4192FFB056200B9E670 /* Exceptions for "TradePick" folder in "TradePick" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				Untitled.swift,
+			);
+			target = 3E623A5C2FF7AC8800DBE230 /* TradePick */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		3E623A5F2FF7AC8800DBE230 /* TradePick */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				3E5DF4192FFB056200B9E670 /* Exceptions for "TradePick" folder in "TradePick" target */,
+			);
+			path = TradePick;
+			sourceTree = "<group>";
+		};
+		3E623A6F2FF7AC8900DBE230 /* TradePickTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TradePickTests;
+			sourceTree = "<group>";
+		};
+		3E623A792FF7AC8900DBE230 /* TradePickUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TradePickUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3E623A5A2FF7AC8800DBE230 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3E623AE72FF7AE7A00DBE230 /* FirebaseCore in Frameworks */,
+				3E623AE62FF7AE7A00DBE230 /* FirebaseAuth in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3E623A692FF7AC8900DBE230 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3E623A732FF7AC8900DBE230 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3E623A542FF7AC8800DBE230 = {
+			isa = PBXGroup;
+			children = (
+				3E623A5F2FF7AC8800DBE230 /* TradePick */,
+				3E623A6F2FF7AC8900DBE230 /* TradePickTests */,
+				3E623A792FF7AC8900DBE230 /* TradePickUITests */,
+				3E623A5E2FF7AC8800DBE230 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3E623A5E2FF7AC8800DBE230 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3E623A5D2FF7AC8800DBE230 /* TradePick.app */,
+				3E623A6C2FF7AC8900DBE230 /* TradePickTests.xctest */,
+				3E623A762FF7AC8900DBE230 /* TradePickUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3E623A5C2FF7AC8800DBE230 /* TradePick */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3E623A802FF7AC8900DBE230 /* Build configuration list for PBXNativeTarget "TradePick" */;
+			buildPhases = (
+				3E623A592FF7AC8800DBE230 /* Sources */,
+				3E623A5A2FF7AC8800DBE230 /* Frameworks */,
+				3E623A5B2FF7AC8800DBE230 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				3E623A5F2FF7AC8800DBE230 /* TradePick */,
+			);
+			name = TradePick;
+			packageProductDependencies = (
+				3E623A912FF7AC8900DBE230 /* FirebaseAuth */,
+				3E623A922FF7AC8900DBE230 /* FirebaseCore */,
+			);
+			productName = TradePick;
+			productReference = 3E623A5D2FF7AC8800DBE230 /* TradePick.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3E623A6B2FF7AC8900DBE230 /* TradePickTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3E623A832FF7AC8900DBE230 /* Build configuration list for PBXNativeTarget "TradePickTests" */;
+			buildPhases = (
+				3E623A682FF7AC8900DBE230 /* Sources */,
+				3E623A692FF7AC8900DBE230 /* Frameworks */,
+				3E623A6A2FF7AC8900DBE230 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3E623A6E2FF7AC8900DBE230 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3E623A6F2FF7AC8900DBE230 /* TradePickTests */,
+			);
+			name = TradePickTests;
+			packageProductDependencies = (
+			);
+			productName = TradePickTests;
+			productReference = 3E623A6C2FF7AC8900DBE230 /* TradePickTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		3E623A752FF7AC8900DBE230 /* TradePickUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3E623A862FF7AC8900DBE230 /* Build configuration list for PBXNativeTarget "TradePickUITests" */;
+			buildPhases = (
+				3E623A722FF7AC8900DBE230 /* Sources */,
+				3E623A732FF7AC8900DBE230 /* Frameworks */,
+				3E623A742FF7AC8900DBE230 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3E623A782FF7AC8900DBE230 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3E623A792FF7AC8900DBE230 /* TradePickUITests */,
+			);
+			name = TradePickUITests;
+			packageProductDependencies = (
+			);
+			productName = TradePickUITests;
+			productReference = 3E623A762FF7AC8900DBE230 /* TradePickUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3E623A552FF7AC8800DBE230 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					3E623A5C2FF7AC8800DBE230 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					3E623A6B2FF7AC8900DBE230 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 3E623A5C2FF7AC8800DBE230;
+					};
+					3E623A752FF7AC8900DBE230 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 3E623A5C2FF7AC8800DBE230;
+					};
+				};
+			};
+			buildConfigurationList = 3E623A582FF7AC8800DBE230 /* Build configuration list for PBXProject "TradePick" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3E623A542FF7AC8800DBE230;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3E623A902FF7AC8900DBE230 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3E623A5E2FF7AC8800DBE230 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3E623A5C2FF7AC8800DBE230 /* TradePick */,
+				3E623A6B2FF7AC8900DBE230 /* TradePickTests */,
+				3E623A752FF7AC8900DBE230 /* TradePickUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3E623A5B2FF7AC8800DBE230 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3E623A6A2FF7AC8900DBE230 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3E623A742FF7AC8900DBE230 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3E623A592FF7AC8800DBE230 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3E623A682FF7AC8900DBE230 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3E623A722FF7AC8900DBE230 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3E623A6E2FF7AC8900DBE230 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3E623A5C2FF7AC8800DBE230 /* TradePick */;
+			targetProxy = 3E623A6D2FF7AC8900DBE230 /* PBXContainerItemProxy */;
+		};
+		3E623A782FF7AC8900DBE230 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3E623A5C2FF7AC8800DBE230 /* TradePick */;
+			targetProxy = 3E623A772FF7AC8900DBE230 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3E623A7E2FF7AC8900DBE230 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		3E623A7F2FF7AC8900DBE230 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		3E623A812FF7AC8900DBE230 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = /Users/markvolkov/Desktop/TradePick/TradePick/TradePick.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = J86BJ588QT;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TradePick/Info.plist;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "TradePick uses Face ID to protect your trading journal data.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.markpetrov.TradePick;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3E623A822FF7AC8900DBE230 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = /Users/markvolkov/Desktop/TradePick/TradePick/TradePick.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = J86BJ588QT;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TradePick/Info.plist;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "TradePick uses Face ID to protect your trading journal data.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.markpetrov.TradePick;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3E623A842FF7AC8900DBE230 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "-34.TradePickTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TradePick.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TradePick";
+			};
+			name = Debug;
+		};
+		3E623A852FF7AC8900DBE230 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "-34.TradePickTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TradePick.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TradePick";
+			};
+			name = Release;
+		};
+		3E623A872FF7AC8900DBE230 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "-34.TradePickUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TradePick;
+			};
+			name = Debug;
+		};
+		3E623A882FF7AC8900DBE230 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "-34.TradePickUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TradePick;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3E623A582FF7AC8800DBE230 /* Build configuration list for PBXProject "TradePick" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E623A7E2FF7AC8900DBE230 /* Debug */,
+				3E623A7F2FF7AC8900DBE230 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3E623A802FF7AC8900DBE230 /* Build configuration list for PBXNativeTarget "TradePick" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E623A812FF7AC8900DBE230 /* Debug */,
+				3E623A822FF7AC8900DBE230 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3E623A832FF7AC8900DBE230 /* Build configuration list for PBXNativeTarget "TradePickTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E623A842FF7AC8900DBE230 /* Debug */,
+				3E623A852FF7AC8900DBE230 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3E623A862FF7AC8900DBE230 /* Build configuration list for PBXNativeTarget "TradePickUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E623A872FF7AC8900DBE230 /* Debug */,
+				3E623A882FF7AC8900DBE230 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3E623A902FF7AC8900DBE230 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3E623A912FF7AC8900DBE230 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3E623A902FF7AC8900DBE230 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		3E623A922FF7AC8900DBE230 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3E623A902FF7AC8900DBE230 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 3E623A552FF7AC8800DBE230 /* Project object */;
+}
