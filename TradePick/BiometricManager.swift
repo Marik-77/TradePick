@@ -60,9 +60,14 @@ final class BiometricManager {
     private(set) var isUnlocked = true
     private(set) var isAuthenticating = false
     private(set) var lastErrorMessage: String?
+    private(set) var hasUnlockedThisSession = false
 
     var isBiometricAvailable: Bool {
         biometricType != .none
+    }
+
+    var needsAuthentication: Bool {
+        isBiometricAvailable && !hasUnlockedThisSession && !isUnlocked
     }
 
     private init() {
@@ -93,6 +98,7 @@ final class BiometricManager {
     }
 
     func lock() {
+        guard !hasUnlockedThisSession else { return }
         isUnlocked = false
     }
 
@@ -101,12 +107,32 @@ final class BiometricManager {
         lastErrorMessage = nil
     }
 
+    func resetSession() {
+        hasUnlockedThisSession = false
+        isUnlocked = true
+        isAuthenticating = false
+        lastErrorMessage = nil
+    }
+
+    func markSessionUnlocked() {
+        hasUnlockedThisSession = true
+        isUnlocked = true
+        lastErrorMessage = nil
+    }
+
     @discardableResult
     func authenticate(reason: String? = nil) async -> Bool {
+        if hasUnlockedThisSession {
+            isUnlocked = true
+            return true
+        }
+
         guard isBiometricAvailable else {
             lastErrorMessage = BiometricManagerError.notAvailable.errorDescription
             return false
         }
+
+        guard !isAuthenticating else { return false }
 
         isAuthenticating = true
         defer { isAuthenticating = false }
@@ -121,8 +147,12 @@ final class BiometricManager {
                 .deviceOwnerAuthenticationWithBiometrics,
                 localizedReason: prompt
             )
-            isUnlocked = success
-            lastErrorMessage = success ? nil : BiometricManagerError.authenticationFailed.errorDescription
+            if success {
+                markSessionUnlocked()
+            } else {
+                isUnlocked = false
+                lastErrorMessage = BiometricManagerError.authenticationFailed.errorDescription
+            }
             return success
         } catch {
             isUnlocked = false

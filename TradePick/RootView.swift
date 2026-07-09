@@ -20,6 +20,8 @@ struct RootView: View {
     @AppStorage(BiometricSettingsStorage.enabledKey)
     private var biometricLockEnabled = false
 
+    @State private var hasRequestedBiometricThisSession = false
+
     var body: some View {
         ZStack {
             Group {
@@ -67,31 +69,25 @@ struct RootView: View {
         .onAppear {
             authService.start()
             biometricManager.refreshAvailability()
-            prepareBiometricLockIfNeeded(forceAuthentication: true)
+            requestBiometricIfNeeded()
         }
         .onChange(of: scenePhase) { _, newPhase in
-            switch newPhase {
-            case .background:
-                lockIfNeeded()
-            case .active:
-                prepareBiometricLockIfNeeded(forceAuthentication: true)
-                Task {
-                    await cloudSyncManager.refreshAccountStatus(showWarningOnFailure: false)
-                }
-            default:
-                break
+            guard newPhase == .active else { return }
+            Task {
+                await cloudSyncManager.refreshAccountStatus(showWarningOnFailure: false)
             }
         }
         .onChange(of: authService.isAuthenticated) { _, isAuthenticated in
             if isAuthenticated {
-                prepareBiometricLockIfNeeded(forceAuthentication: true)
+                requestBiometricIfNeeded()
             } else {
-                biometricManager.unlockWithoutAuthentication()
+                hasRequestedBiometricThisSession = false
+                biometricManager.resetSession()
             }
         }
         .onChange(of: biometricLockEnabled) { _, isEnabled in
             if isEnabled {
-                prepareBiometricLockIfNeeded(forceAuthentication: true)
+                requestBiometricIfNeeded()
             } else {
                 biometricManager.unlockWithoutAuthentication()
             }
@@ -102,7 +98,7 @@ struct RootView: View {
         authService.isAuthenticated &&
         biometricLockEnabled &&
         biometricManager.isBiometricAvailable &&
-        !biometricManager.isUnlocked
+        biometricManager.needsAuthentication
     }
 
     private var launchWarningBinding: Binding<Bool> {
@@ -118,24 +114,21 @@ struct RootView: View {
         )
     }
 
-    private func lockIfNeeded() {
-        guard authService.isAuthenticated, biometricLockEnabled, biometricManager.isBiometricAvailable else {
-            return
-        }
-        biometricManager.lock()
-    }
+    private func requestBiometricIfNeeded() {
+        guard authService.isAuthenticated else { return }
 
-    private func prepareBiometricLockIfNeeded(forceAuthentication: Bool) {
-        guard authService.isAuthenticated, biometricLockEnabled, biometricManager.isBiometricAvailable else {
+        guard biometricLockEnabled, biometricManager.isBiometricAvailable else {
             biometricManager.unlockWithoutAuthentication()
             return
         }
 
+        guard !biometricManager.hasUnlockedThisSession else { return }
+        guard !hasRequestedBiometricThisSession else { return }
+
+        hasRequestedBiometricThisSession = true
         biometricManager.lock()
 
-        if forceAuthentication {
-            Task { await requestBiometricUnlock() }
-        }
+        Task { await requestBiometricUnlock() }
     }
 
     private func requestBiometricUnlock() async {
