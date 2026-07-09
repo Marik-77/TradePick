@@ -1,6 +1,6 @@
 //
-//  TradePickApp.swift
-//  TradePick
+//  TickApp.swift
+//  Tick
 //
 //  Created by Mark Volkov on 03.07.2026.
 //
@@ -10,7 +10,7 @@ import SwiftUI
 import SwiftData
 
 @main
-struct TradePickApp: App {
+struct TickApp: App {
     private let sharedModelContainer = ModelContainerFactory.loadSharedContainer()
 
     init() {

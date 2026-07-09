@@ -24,7 +24,7 @@ struct LoginView: View {
                         .font(.system(size: 72))
                         .foregroundStyle(AppTheme.accentGreen)
 
-                    Text("TradePick")
+                    Text("Tick")
                         .font(.system(size: 36, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
 

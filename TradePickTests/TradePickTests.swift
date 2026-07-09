@@ -6,9 +6,9 @@
 //
 
 import Testing
-@testable import TradePick
+@testable import Tick
 
-struct TradePickTests {
+struct TickTests {
 
     @Test func example() async throws {
         // Write your test here and use APIs like `#expect(...)` to check expected conditions.

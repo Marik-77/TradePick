@@ -132,7 +132,7 @@ private struct JournalHomeView: View {
                     floatingActionButton
                 }
             }
-            .navigationTitle("TradePick")
+            .navigationTitle("Tick")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(AppTheme.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)

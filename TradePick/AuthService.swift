@@ -70,7 +70,7 @@ final class AuthService {
             currentUser = UserSession(
                 uid: "local-user",
                 email: nil,
-                displayName: "TradePick"
+                displayName: "Tick"
             )
         }
 

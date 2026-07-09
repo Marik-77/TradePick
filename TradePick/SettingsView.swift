@@ -283,7 +283,7 @@ struct SettingsView: View {
     private var defaultExportFilename: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
-        return "TradePick-\(formatter.string(from: Date()))"
+        return "Tick-\(formatter.string(from: Date()))"
     }
 
     private var frequencyBinding: Binding<ReminderFrequency> {
@@ -317,7 +317,7 @@ struct SettingsView: View {
         do {
             let frequency = ReminderFrequency(rawValue: reminderFrequencyRaw) ?? .daily
             try await manager.rescheduleReminders(
-                title: "TradePick",
+                title: "Tick",
                 body: preferences.language == .ru
                     ? "Пора записать сделки"
                     : "Time to log your trades",
@@ -447,7 +447,7 @@ enum ReminderSettings {
 
         do {
             try await NotificationManager.shared.rescheduleReminders(
-                title: "TradePick",
+                title: "Tick",
                 body: language == .ru ? "Пора записать сделки" : "Time to log your trades",
                 hour: hour,
                 minute: minute,

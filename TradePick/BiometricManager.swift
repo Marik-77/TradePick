@@ -114,7 +114,7 @@ final class BiometricManager {
         let context = LAContext()
         context.localizedCancelTitle = "Cancel"
 
-        let prompt = reason ?? "Unlock TradePick to view your trading data."
+        let prompt = reason ?? "Unlock Tick to view your trading data."
 
         do {
             let success = try await context.evaluatePolicy(

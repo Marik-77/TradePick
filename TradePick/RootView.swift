@@ -140,7 +140,7 @@ struct RootView: View {
 
     private func requestBiometricUnlock() async {
         _ = await biometricManager.authenticate(
-            reason: "Unlock TradePick to view your trading data."
+            reason: "Unlock Tick to view your trading data."
         )
     }
 }
