@@ -8,10 +8,12 @@
 import SwiftData
 import SwiftUI
 
-enum MainTab: CaseIterable, Hashable {
+enum MainTab: CaseIterable, Hashable, Identifiable {
     case journal
     case stats
     case calendar
+
+    var id: Self { self }
 
     func title(using preferences: AppPreferences) -> String {
         switch self {
@@ -30,56 +32,96 @@ enum MainTab: CaseIterable, Hashable {
     }
 }
 
-struct AppTabBar: View {
+enum FloatingTabBarMetrics {
+    static let barHeight: CGFloat = 56
+    static let horizontalMargin: CGFloat = 24
+    static let bottomMargin: CGFloat = 10
+    static let selectionBarGap: CGFloat = 20
+    static let contentBottomPadding: CGFloat = barHeight + bottomMargin + 20
+}
+
+struct FloatingTabBar: View {
     @Bindable private var navigation = AppNavigation.shared
     @Bindable private var preferences = AppPreferences.shared
 
-    var body: some View {
-        HStack(spacing: 0) {
-            ForEach(MainTab.allCases, id: \.self) { tab in
-                Button {
-                    navigation.selectedTab = tab
-                } label: {
-                    VStack(spacing: 4) {
-                        Image(systemName: tab.systemImage)
-                            .font(.system(size: 22, weight: .semibold))
-                            .symbolVariant(navigation.selectedTab == tab ? .fill : .none)
+    let onSettingsTap: () -> Void
 
-                        Text(tab.title(using: preferences))
-                            .font(.caption.weight(.semibold))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.75)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 10)
-                    .foregroundStyle(
-                        navigation.selectedTab == tab
-                            ? AppTheme.accentGreen
-                            : AppTheme.tabBarInactive
-                    )
-                    .background(
-                        navigation.selectedTab == tab
-                            ? AppTheme.accentGreen.opacity(0.14)
-                            : Color.clear
-                    )
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(MainTab.allCases) { tab in
+                tabButton(tab)
             }
+
+            settingsButton
         }
-        .padding(.horizontal, 4)
-        .frame(minHeight: 64)
-        .background(Color.white)
-        .overlay(alignment: .top) {
-            Rectangle()
-                .fill(AppTheme.tabBarBorder)
-                .frame(height: 1)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .frame(height: FloatingTabBarMetrics.barHeight)
+        .background(barBackground)
+        .padding(.horizontal, FloatingTabBarMetrics.horizontalMargin)
+        .padding(.bottom, FloatingTabBarMetrics.bottomMargin)
+    }
+
+    private var barBackground: some View {
+        Capsule(style: .continuous)
+            .fill(.ultraThinMaterial)
+            .overlay {
+                Capsule(style: .continuous)
+                    .stroke(Color.white.opacity(0.14), lineWidth: 1)
+            }
+            .shadow(color: Color.black.opacity(0.45), radius: 18, y: 10)
+    }
+
+    private func tabButton(_ tab: MainTab) -> some View {
+        let isSelected = navigation.selectedTab == tab
+
+        return Button {
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.78)) {
+                navigation.selectedTab = tab
+            }
+        } label: {
+            ZStack {
+                if isSelected {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(Color.white.opacity(0.16))
+                        .frame(width: 54, height: 42)
+                }
+
+                Image(systemName: tab.systemImage)
+                    .font(.system(size: 21, weight: .semibold))
+                    .symbolVariant(isSelected ? .fill : .none)
+                    .foregroundStyle(isSelected ? Color.white : AppTheme.secondaryText)
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 44)
+            .contentShape(Rectangle())
         }
-        .shadow(color: Color.black.opacity(0.25), radius: 10, x: 0, y: -3)
+        .buttonStyle(.plain)
+        .accessibilityLabel(tab.title(using: preferences))
+    }
+
+    private var settingsButton: some View {
+        Button(action: onSettingsTap) {
+            Image(systemName: "gearshape")
+                .font(.system(size: 21, weight: .semibold))
+                .foregroundStyle(AppTheme.secondaryText)
+                .frame(maxWidth: .infinity)
+                .frame(height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(preferences.t(.settings))
     }
 }
 
 #Preview {
-    AppTabBar()
-        .appEnvironment()
+    ZStack {
+        AppTheme.background.ignoresSafeArea()
+
+        VStack {
+            Spacer()
+            FloatingTabBar(onSettingsTap: {})
+        }
+    }
+    .appEnvironment()
 }

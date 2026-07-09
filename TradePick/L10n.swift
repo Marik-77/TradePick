@@ -41,6 +41,7 @@ enum L10nKey {
     case amount
     case balanceAdjustment
     case toggleSign
+    case deleteSelected
     case loginSubtitle
     case settingsTitle
     case account
@@ -165,6 +166,7 @@ enum L10n {
         case .amount: "Сумма"
         case .balanceAdjustment: "Корректировка баланса"
         case .toggleSign: "Сменить знак"
+        case .deleteSelected: "Удалить выбранные (%d)"
         case .loginSubtitle: "Ваш дневник трейдера"
         case .settingsTitle: "Настройки"
         case .account: "Аккаунт"
@@ -280,6 +282,7 @@ enum L10n {
         case .amount: "Amount"
         case .balanceAdjustment: "Balance adjustment"
         case .toggleSign: "Toggle sign"
+        case .deleteSelected: "Delete Selected (%d)"
         case .loginSubtitle: "Your trading journal"
         case .settingsTitle: "Settings"
         case .account: "Account"

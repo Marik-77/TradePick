@@ -10,27 +10,41 @@ import SwiftData
 
 struct ContentView: View {
     @Bindable private var navigation = AppNavigation.shared
+    @State private var showSettings = false
 
     var body: some View {
-        VStack(spacing: 0) {
-            TabView(selection: $navigation.selectedTab) {
-                JournalHomeView()
-                    .tag(MainTab.journal)
+        TabView(selection: $navigation.selectedTab) {
+            JournalHomeView()
+                .tag(MainTab.journal)
 
-                StatsView()
-                    .tag(MainTab.stats)
+            StatsView()
+                .tag(MainTab.stats)
 
-                HeatmapScreenView()
-                    .tag(MainTab.calendar)
+            HeatmapScreenView()
+                .tag(MainTab.calendar)
+        }
+        .tabViewStyle(.page(indexDisplayMode: .never))
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            FloatingTabBar {
+                showSettings = true
             }
-            .tabViewStyle(.page(indexDisplayMode: .never))
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            AppTabBar()
-                .layoutPriority(1)
         }
         .background(AppTheme.background)
         .preferredColorScheme(.dark)
+        .sheet(isPresented: $showSettings) {
+            NavigationStack {
+                SettingsView()
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button(AppPreferences.shared.t(.done)) {
+                                showSettings = false
+                            }
+                            .foregroundStyle(AppTheme.accentGreen)
+                        }
+                    }
+            }
+            .appEnvironment()
+        }
     }
 }
 
@@ -46,8 +60,8 @@ private struct JournalHomeView: View {
     @State private var selectedMonth = Date()
     @State private var searchText = ""
     @State private var showAddTrade = false
-    @State private var showSettings = false
     @State private var editingTrade: Trade?
+    @State private var isTradeSelectionMode = false
 
     private var tradeService: TradeService {
         TradeService(modelContext: modelContext)
@@ -95,47 +109,34 @@ private struct JournalHomeView: View {
 
                 VStack(spacing: 0) {
                     topBar
+                        .contentShape(Rectangle())
+                        .onTapGesture(perform: dismissTradeSelectionIfNeeded)
+
                     monthPicker
+                        .contentShape(Rectangle())
+                        .onTapGesture(perform: dismissTradeSelectionIfNeeded)
+
                     searchField
+                        .contentShape(Rectangle())
+                        .onTapGesture(perform: dismissTradeSelectionIfNeeded)
+
                     TradesListView(
                         month: selectedMonth,
                         searchText: searchText,
+                        isSelectionMode: $isTradeSelectionMode,
                         onEdit: { editingTrade = $0 }
                     )
                 }
 
-                floatingActionButton
+                if !isTradeSelectionMode {
+                    floatingActionButton
+                }
             }
             .navigationTitle("TradePick")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(AppTheme.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showSettings = true
-                    } label: {
-                        Image(systemName: "gearshape")
-                            .foregroundStyle(AppTheme.secondaryText)
-                    }
-                    .accessibilityLabel(preferences.t(.settings))
-                }
-            }
-        }
-        .sheet(isPresented: $showSettings) {
-            NavigationStack {
-                SettingsView()
-                    .toolbar {
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button(preferences.t(.done)) {
-                                showSettings = false
-                            }
-                            .foregroundStyle(AppTheme.accentGreen)
-                        }
-                    }
-            }
-            .appEnvironment()
         }
         .sheet(isPresented: $showAddTrade) {
             AddTradeView { ticker, closeDate, profitLoss, strategy, isBalanceAdjustment in
@@ -318,7 +319,7 @@ private struct JournalHomeView: View {
                 .shadow(color: AppTheme.accentGreen.opacity(0.4), radius: 12, y: 6)
         }
         .padding(.trailing, 24)
-        .padding(.bottom, 20)
+        .padding(.bottom, 8)
         .frame(maxWidth: .infinity, alignment: .trailing)
     }
 
@@ -388,6 +389,13 @@ private struct JournalHomeView: View {
     private func formatAmount(_ value: Double) -> String {
         String(format: "%.2f", value)
     }
+
+    private func dismissTradeSelectionIfNeeded() {
+        guard isTradeSelectionMode else { return }
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+            isTradeSelectionMode = false
+        }
+    }
 }
 
 struct TradesListView: View {
@@ -395,13 +403,22 @@ struct TradesListView: View {
     @Query private var trades: [Trade]
     @Bindable private var preferences = AppPreferences.shared
 
+    @Binding var isSelectionMode: Bool
+    @State private var selectedTradeIDs = Set<PersistentIdentifier>()
+
     let onEdit: (Trade) -> Void
 
     private var tradeService: TradeService {
         TradeService(modelContext: modelContext)
     }
 
-    init(month: Date, searchText: String, onEdit: @escaping (Trade) -> Void) {
+    init(
+        month: Date,
+        searchText: String,
+        isSelectionMode: Binding<Bool>,
+        onEdit: @escaping (Trade) -> Void
+    ) {
+        self._isSelectionMode = isSelectionMode
         self.onEdit = onEdit
 
         let calendar = Calendar.current
@@ -433,39 +450,129 @@ struct TradesListView: View {
 
             if trades.isEmpty {
                 emptyState
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        if isSelectionMode {
+                            exitSelectionMode()
+                        }
+                    }
             } else {
                 ScrollView {
                     LazyVStack(spacing: 0) {
                         ForEach(trades) { trade in
-                            Button {
-                                onEdit(trade)
-                            } label: {
-                                TradeTableRow(trade: trade)
-                                    .frame(maxWidth: .infinity)
-                            }
-                            .buttonStyle(.plain)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(AppTheme.cardBackground)
-                            .contextMenu {
-                                Button(preferences.t(.edit)) {
-                                    onEdit(trade)
-                                }
-                                Button(preferences.t(.delete), role: .destructive) {
-                                    withAnimation {
-                                        tradeService.deleteTrade(trade)
-                                    }
-                                }
-                            }
+                            SelectableTradeRow(
+                                trade: trade,
+                                isSelectionMode: isSelectionMode,
+                                isSelected: selectedTradeIDs.contains(trade.persistentModelID),
+                                onTap: { handleTradeTap(trade) },
+                                onLongPress: { enterSelectionMode(selecting: trade) },
+                                onEdit: { onEdit(trade) },
+                                onDelete: { deleteTrade(trade) }
+                            )
 
                             Rectangle()
                                 .fill(AppTheme.background)
                                 .frame(height: 1)
+                        }
+
+                        if isSelectionMode {
+                            Color.clear
+                                .frame(maxWidth: .infinity, minHeight: 200)
+                                .contentShape(Rectangle())
+                                .onTapGesture(perform: exitSelectionMode)
                         }
                     }
                     .frame(maxWidth: .infinity)
                 }
                 .scrollIndicators(.hidden)
             }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if isSelectionMode {
+                selectionActionBar
+                    .padding(.bottom, FloatingTabBarMetrics.selectionBarGap)
+            }
+        }
+        .onChange(of: isSelectionMode) { _, isActive in
+            if !isActive {
+                selectedTradeIDs.removeAll()
+            }
+        }
+    }
+
+    private var selectionActionBar: some View {
+        HStack(spacing: 16) {
+            Button(preferences.t(.cancel), action: exitSelectionMode)
+                .foregroundStyle(AppTheme.secondaryText)
+
+            Spacer()
+
+            Button(action: deleteSelectedTrades) {
+                Text(String(format: preferences.t(.deleteSelected), selectedTradeIDs.count))
+                    .font(.body.weight(.semibold))
+            }
+            .disabled(selectedTradeIDs.isEmpty)
+            .foregroundStyle(selectedTradeIDs.isEmpty ? AppTheme.secondaryText : AppTheme.lossRed)
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 14)
+        .background {
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(.ultraThinMaterial)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .stroke(Color.white.opacity(0.12), lineWidth: 1)
+                }
+        }
+        .padding(.horizontal, 16)
+        .transition(.move(edge: .bottom).combined(with: .opacity))
+    }
+
+    private func handleTradeTap(_ trade: Trade) {
+        if isSelectionMode {
+            toggleSelection(for: trade)
+        } else {
+            onEdit(trade)
+        }
+    }
+
+    private func enterSelectionMode(selecting trade: Trade) {
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+            isSelectionMode = true
+            selectedTradeIDs.insert(trade.persistentModelID)
+        }
+    }
+
+    private func toggleSelection(for trade: Trade) {
+        withAnimation(.easeInOut(duration: 0.15)) {
+            let id = trade.persistentModelID
+            if selectedTradeIDs.contains(id) {
+                selectedTradeIDs.remove(id)
+            } else {
+                selectedTradeIDs.insert(id)
+            }
+        }
+    }
+
+    private func exitSelectionMode() {
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+            isSelectionMode = false
+            selectedTradeIDs.removeAll()
+        }
+    }
+
+    private func deleteSelectedTrades() {
+        let tradesToDelete = trades.filter { selectedTradeIDs.contains($0.persistentModelID) }
+        withAnimation {
+            tradeService.deleteTrades(tradesToDelete)
+            exitSelectionMode()
+        }
+    }
+
+    private func deleteTrade(_ trade: Trade) {
+        withAnimation {
+            tradeService.deleteTrade(trade)
+            selectedTradeIDs.remove(trade.persistentModelID)
         }
     }
 
@@ -487,6 +594,12 @@ struct TradesListView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
         .background(AppTheme.background)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            if isSelectionMode {
+                exitSelectionMode()
+            }
+        }
     }
 
     private var emptyState: some View {
@@ -566,6 +679,65 @@ struct TradeTableRow: View {
         )
         .padding(.vertical, 12)
         .contentShape(Rectangle())
+    }
+}
+
+private struct SelectableTradeRow: View {
+    let trade: Trade
+    let isSelectionMode: Bool
+    let isSelected: Bool
+    let onTap: () -> Void
+    let onLongPress: () -> Void
+    let onEdit: () -> Void
+    let onDelete: () -> Void
+
+    var body: some View {
+        Button(action: onTap) {
+            HStack(spacing: 12) {
+                if isSelectionMode {
+                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                        .font(.title3)
+                        .foregroundStyle(isSelected ? AppTheme.accentGreen : AppTheme.secondaryText)
+                        .frame(width: 28)
+                        .transition(.scale.combined(with: .opacity))
+                }
+
+                TradeTableRow(trade: trade)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(.leading, isSelectionMode ? 12 : 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(AppTheme.cardBackground)
+            .overlay {
+                if isSelectionMode && isSelected {
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .stroke(AppTheme.accentGreen.opacity(0.55), lineWidth: 1.5)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 4)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .simultaneousGesture(
+            LongPressGesture(minimumDuration: 0.4)
+                .onEnded { _ in
+                    onLongPress()
+                }
+        )
+        .contextMenu {
+            Button(action: onEdit) {
+                Label(
+                    AppPreferences.shared.t(.edit),
+                    systemImage: "pencil"
+                )
+            }
+            Button(role: .destructive, action: onDelete) {
+                Label(
+                    AppPreferences.shared.t(.delete),
+                    systemImage: "trash"
+                )
+            }
+        }
     }
 }
 

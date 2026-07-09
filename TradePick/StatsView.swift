@@ -13,8 +13,6 @@ struct StatsView: View {
     @Query(sort: \Trade.closeDate, order: .forward) private var trades: [Trade]
     @Bindable private var preferences = AppPreferences.shared
 
-    @State private var showSettings = false
-
     private var stats: TradeStats {
         TradeStats.compute(from: trades)
     }
@@ -34,33 +32,8 @@ struct StatsView: View {
             .toolbarBackground(AppTheme.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showSettings = true
-                    } label: {
-                        Image(systemName: "gearshape")
-                            .foregroundStyle(AppTheme.secondaryText)
-                    }
-                    .accessibilityLabel(preferences.t(.settings))
-                }
-            }
         }
         .preferredColorScheme(.dark)
-        .sheet(isPresented: $showSettings) {
-            NavigationStack {
-                SettingsView()
-                    .toolbar {
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button(preferences.t(.done)) {
-                                showSettings = false
-                            }
-                            .foregroundStyle(AppTheme.accentGreen)
-                        }
-                    }
-            }
-            .appEnvironment()
-        }
     }
 
     private var equityChartSection: some View {

@@ -55,6 +55,14 @@ final class TradeService {
         saveChanges()
     }
 
+    func deleteTrades(_ trades: [Trade]) {
+        guard !trades.isEmpty else { return }
+        for trade in trades {
+            modelContext.delete(trade)
+        }
+        saveChanges()
+    }
+
     func fetchAllTrades() throws -> [Trade] {
         let descriptor = FetchDescriptor<Trade>(
             sortBy: [SortDescriptor(\.closeDate, order: .reverse)]

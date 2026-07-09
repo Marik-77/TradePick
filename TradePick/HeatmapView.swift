@@ -140,7 +140,6 @@ struct HeatmapScreenView: View {
 
     @State private var selectedMonth = Date()
     @State private var selectedDay: SelectedHeatmapDay?
-    @State private var showSettings = false
 
     private var calendar: Calendar {
         var calendar = Calendar.current
@@ -169,17 +168,6 @@ struct HeatmapScreenView: View {
             .toolbarBackground(AppTheme.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showSettings = true
-                    } label: {
-                        Image(systemName: "gearshape")
-                            .foregroundStyle(AppTheme.secondaryText)
-                    }
-                    .accessibilityLabel(preferences.t(.settings))
-                }
-            }
         }
         .preferredColorScheme(.dark)
         .sheet(item: $selectedDay) { day in
@@ -187,20 +175,6 @@ struct HeatmapScreenView: View {
                 date: day.date,
                 trades: TradeHeatmapBuilder.trades(on: day.date, from: allTrades, calendar: calendar)
             )
-            .appEnvironment()
-        }
-        .sheet(isPresented: $showSettings) {
-            NavigationStack {
-                SettingsView()
-                    .toolbar {
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button(preferences.t(.done)) {
-                                showSettings = false
-                            }
-                            .foregroundStyle(AppTheme.accentGreen)
-                        }
-                    }
-            }
             .appEnvironment()
         }
     }
