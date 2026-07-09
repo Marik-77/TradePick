@@ -10,6 +10,7 @@ import Foundation
 enum AppSettingsStorage {
     static let currencyKey = "appCurrency"
     static let languageKey = "appLanguage"
+    static let themeKey = "selectedTheme"
 }
 
 enum AppCurrency: String, CaseIterable, Identifiable, Codable {
@@ -77,12 +78,20 @@ final class AppPreferences {
         }
     }
 
+    var selectedTheme: AppTheme {
+        didSet {
+            UserDefaults.standard.set(selectedTheme.rawValue, forKey: AppSettingsStorage.themeKey)
+        }
+    }
+
     private init() {
         let defaults = UserDefaults.standard
         currency = AppCurrency(rawValue: defaults.string(forKey: AppSettingsStorage.currencyKey) ?? "")
             ?? .usd
         language = AppLanguage(rawValue: defaults.string(forKey: AppSettingsStorage.languageKey) ?? "")
             ?? .ru
+        selectedTheme = AppTheme(rawValue: defaults.string(forKey: AppSettingsStorage.themeKey) ?? "")
+            ?? .system
     }
 
     func t(_ key: L10nKey) -> String {

@@ -12,6 +12,7 @@ private struct AppEnvironmentModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            .preferredColorScheme(preferences.selectedTheme.colorScheme)
             .environment(AuthService.shared)
             .environment(BiometricManager.shared)
             .environment(CloudSyncManager.shared)

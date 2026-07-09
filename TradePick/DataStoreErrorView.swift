@@ -12,25 +12,24 @@ struct DataStoreErrorView: View {
 
     var body: some View {
         ZStack {
-            AppTheme.background.ignoresSafeArea()
+            ThemePalette.background.ignoresSafeArea()
 
             VStack(spacing: 16) {
                 Image(systemName: "externaldrive.badge.exclamationmark")
                     .font(.system(size: 48))
-                    .foregroundStyle(AppTheme.lossRed)
+                    .foregroundStyle(ThemePalette.lossRed)
 
                 Text(preferences.t(.storageErrorTitle))
                     .font(.title2.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.primary)
 
                 Text(preferences.t(.storageErrorMessage))
                     .font(.subheadline)
-                    .foregroundStyle(AppTheme.secondaryText)
+                    .foregroundStyle(ThemePalette.secondaryText)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 32)
             }
         }
-        .preferredColorScheme(.dark)
     }
 }
 

@@ -37,7 +37,7 @@ struct HeatmapView: View {
                 ForEach(Array(weekdaySymbols.enumerated()), id: \.offset) { _, symbol in
                     Text(symbol)
                         .font(.caption2.weight(.bold))
-                        .foregroundStyle(AppTheme.secondaryText)
+                        .foregroundStyle(ThemePalette.secondaryText)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                         .frame(maxWidth: .infinity)
@@ -67,12 +67,12 @@ struct HeatmapView: View {
 
     private var heatmapLegend: some View {
         HStack(spacing: 16) {
-            legendItem(color: AppTheme.profitGreen, title: preferences.t(.heatmapLegendProfit))
-            legendItem(color: AppTheme.lossRed, title: preferences.t(.heatmapLegendLoss))
-            legendItem(color: AppTheme.secondaryText.opacity(0.35), title: preferences.t(.heatmapLegendEmpty))
+            legendItem(color: ThemePalette.profitGreen, title: preferences.t(.heatmapLegendProfit))
+            legendItem(color: ThemePalette.lossRed, title: preferences.t(.heatmapLegendLoss))
+            legendItem(color: ThemePalette.secondaryText.opacity(0.35), title: preferences.t(.heatmapLegendEmpty))
         }
         .font(.caption2)
-        .foregroundStyle(AppTheme.secondaryText)
+        .foregroundStyle(ThemePalette.secondaryText)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
@@ -93,18 +93,18 @@ private struct HeatmapDayCell: View {
     private var backgroundColor: Color {
         switch result {
         case .noTrades:
-            AppTheme.secondaryText.opacity(result.fillOpacity)
+            ThemePalette.secondaryText.opacity(result.fillOpacity)
         case .profit:
-            AppTheme.profitGreen.opacity(result.fillOpacity)
+            ThemePalette.profitGreen.opacity(result.fillOpacity)
         case .loss:
-            AppTheme.lossRed.opacity(result.fillOpacity)
+            ThemePalette.lossRed.opacity(result.fillOpacity)
         }
     }
 
     private var textColor: Color {
         switch result {
         case .noTrades:
-            .white.opacity(0.85)
+            Color.primary.opacity(0.55)
         case .profit, .loss:
             .black.opacity(0.85)
         }
@@ -157,19 +157,17 @@ struct HeatmapScreenView: View {
                         selectedDay = SelectedHeatmapDay(date: date)
                     }
                     .padding(16)
-                    .background(AppTheme.cardBackground)
+                    .background(ThemePalette.cardBackground)
                     .clipShape(RoundedRectangle(cornerRadius: 16))
                 }
                 .padding(20)
             }
-            .background(AppTheme.background.ignoresSafeArea(edges: [.top, .horizontal]))
+            .background(ThemePalette.background.ignoresSafeArea(edges: [.top, .horizontal]))
             .navigationTitle(preferences.t(.heatmapTitle))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(AppTheme.background, for: .navigationBar)
+            .toolbarBackground(ThemePalette.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
         }
-        .preferredColorScheme(.dark)
         .sheet(item: $selectedDay) { day in
             DayTradesSheet(
                 date: day.date,
@@ -193,7 +191,7 @@ struct HeatmapScreenView: View {
 
             Text(selectedMonth, format: .dateTime.month(.wide).year())
                 .font(.headline)
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
 
             Spacer()
 
@@ -205,7 +203,7 @@ struct HeatmapScreenView: View {
                     .frame(width: 36, height: 36)
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(.primary)
     }
 
     private func shiftMonth(by value: Int) {
@@ -229,13 +227,13 @@ private struct DayTradesSheet: View {
     }
 
     private var dailyTotalColor: Color {
-        dailyTotal >= 0 ? AppTheme.profitGreen : AppTheme.lossRed
+        dailyTotal >= 0 ? ThemePalette.profitGreen : ThemePalette.lossRed
     }
 
     var body: some View {
         NavigationStack {
             ZStack {
-                AppTheme.background.ignoresSafeArea()
+                ThemePalette.background.ignoresSafeArea()
 
                 if trades.isEmpty {
                     ContentUnavailableView {
@@ -243,26 +241,26 @@ private struct DayTradesSheet: View {
                     } description: {
                         Text(preferences.t(.noTradesThisDay))
                     }
-                    .foregroundStyle(AppTheme.secondaryText)
+                    .foregroundStyle(ThemePalette.secondaryText)
                 } else {
                     List {
                         Section {
                             HStack {
                                 Text(preferences.t(.dayTotal))
-                                    .foregroundStyle(AppTheme.secondaryText)
+                                    .foregroundStyle(ThemePalette.secondaryText)
                                 Spacer()
                                 Text(CurrencyFormatter.formatSigned(dailyTotal, currency: preferences.currency))
                                     .font(.headline.weight(.semibold))
                                     .foregroundStyle(dailyTotalColor)
                             }
-                            .listRowBackground(AppTheme.cardBackground)
+                            .listRowBackground(ThemePalette.cardBackground)
                         }
 
                         Section {
                             ForEach(trades) { trade in
                                 DayTradeRow(trade: trade)
-                                    .listRowBackground(AppTheme.cardBackground)
-                                    .listRowSeparatorTint(AppTheme.background)
+                                    .listRowBackground(ThemePalette.cardBackground)
+                                    .listRowSeparatorTint(ThemePalette.background)
                             }
                         }
                     }
@@ -272,17 +270,15 @@ private struct DayTradesSheet: View {
             }
             .navigationTitle(date.formatted(.dateTime.day().month(.wide).year().locale(preferences.language.locale)))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(AppTheme.background, for: .navigationBar)
+            .toolbarBackground(ThemePalette.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(preferences.t(.done)) { dismiss() }
-                        .foregroundStyle(AppTheme.accentGreen)
+                        .foregroundStyle(ThemePalette.accentGreen)
                 }
             }
         }
-        .preferredColorScheme(.dark)
     }
 }
 
@@ -292,14 +288,14 @@ private struct DayTradeRow: View {
     let trade: Trade
 
     private var profitLossColor: Color {
-        trade.profitLoss >= 0 ? AppTheme.profitGreen : AppTheme.lossRed
+        trade.profitLoss >= 0 ? ThemePalette.profitGreen : ThemePalette.lossRed
     }
 
     var body: some View {
         HStack(spacing: 8) {
             Text(trade.displayTicker(using: preferences))
                 .font(.body.weight(.semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.85)
                 .frame(width: 90, alignment: .leading)
@@ -307,7 +303,7 @@ private struct DayTradeRow: View {
 
             Text(trade.closeDate, format: .dateTime.day().month(.abbreviated))
                 .font(.subheadline)
-                .foregroundStyle(AppTheme.secondaryText)
+                .foregroundStyle(ThemePalette.secondaryText)
                 .lineLimit(1)
                 .frame(width: 72, alignment: .center)
                 .layoutPriority(0)

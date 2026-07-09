@@ -29,8 +29,7 @@ struct ContentView: View {
                 showSettings = true
             }
         }
-        .background(AppTheme.background)
-        .preferredColorScheme(.dark)
+        .background(ThemePalette.background)
         .sheet(isPresented: $showSettings) {
             NavigationStack {
                 SettingsView()
@@ -39,7 +38,7 @@ struct ContentView: View {
                             Button(AppPreferences.shared.t(.done)) {
                                 showSettings = false
                             }
-                            .foregroundStyle(AppTheme.accentGreen)
+                            .foregroundStyle(ThemePalette.accentGreen)
                         }
                     }
             }
@@ -102,10 +101,36 @@ private struct JournalHomeView: View {
         startingBalance + monthBalanceChange
     }
 
+    private var dailyTradingProfitLoss: Double {
+        let calendar = Calendar.current
+        let startOfToday = calendar.startOfDay(for: Date())
+        guard let endOfToday = calendar.date(byAdding: .day, value: 1, to: startOfToday) else {
+            return 0
+        }
+
+        return allTrades
+            .filter {
+                !$0.isBalanceAdjustment &&
+                $0.closeDate >= startOfToday &&
+                $0.closeDate < endOfToday
+            }
+            .reduce(0) { $0 + $1.profitLoss }
+    }
+
+    private var headerIndicatorColor: Color {
+        if dailyTradingProfitLoss > 0 {
+            ThemePalette.profitGreen
+        } else if dailyTradingProfitLoss < 0 {
+            ThemePalette.lossRed
+        } else {
+            ThemePalette.secondaryText
+        }
+    }
+
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottom) {
-                AppTheme.background.ignoresSafeArea(edges: [.top, .horizontal])
+                ThemePalette.background.ignoresSafeArea(edges: [.top, .horizontal])
 
                 VStack(spacing: 0) {
                     topBar
@@ -132,11 +157,14 @@ private struct JournalHomeView: View {
                     floatingActionButton
                 }
             }
-            .navigationTitle("Tick")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(AppTheme.background, for: .navigationBar)
+            .toolbarBackground(ThemePalette.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    journalHeaderTitle
+                }
+            }
         }
         .sheet(isPresented: $showAddTrade) {
             AddTradeView { ticker, closeDate, profitLoss, strategy, isBalanceAdjustment in
@@ -210,6 +238,17 @@ private struct JournalHomeView: View {
         }
     }
 
+    private var journalHeaderTitle: some View {
+        HStack(spacing: 10) {
+            Text("Tick")
+                .font(.system(size: 34, weight: .bold))
+                .foregroundStyle(.primary)
+
+            TrendLineView(color: headerIndicatorColor)
+        }
+        .padding(.top, 4)
+    }
+
     private var topBar: some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
@@ -231,7 +270,7 @@ private struct JournalHomeView: View {
                         )
                     )
                     .font(.caption2)
-                    .foregroundStyle(monthTradingProfitLoss >= 0 ? AppTheme.profitGreen : AppTheme.lossRed)
+                    .foregroundStyle(monthTradingProfitLoss >= 0 ? ThemePalette.profitGreen : ThemePalette.lossRed)
                 }
             }
 
@@ -268,7 +307,7 @@ private struct JournalHomeView: View {
             )
             .datePickerStyle(.compact)
             .labelsHidden()
-            .tint(AppTheme.accentGreen)
+            .tint(ThemePalette.accentGreen)
             .environment(\.locale, preferences.language.locale)
 
             Spacer()
@@ -281,7 +320,7 @@ private struct JournalHomeView: View {
                     .frame(width: 36, height: 36)
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(.primary)
         .padding(.horizontal, 20)
         .padding(.bottom, 12)
     }
@@ -289,18 +328,18 @@ private struct JournalHomeView: View {
     private var searchField: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
-                .foregroundStyle(AppTheme.secondaryText)
+                .foregroundStyle(ThemePalette.secondaryText)
 
             TextField(preferences.t(.searchPrompt), text: $searchText)
                 .textInputAutocapitalization(.characters)
                 .autocorrectionDisabled()
                 .keyboardType(.asciiCapable)
                 .environment(\.locale, Locale(identifier: "en_US"))
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .background(AppTheme.cardBackground)
+        .background(ThemePalette.cardBackground)
         .clipShape(RoundedRectangle(cornerRadius: 10))
         .padding(.horizontal, 20)
         .padding(.bottom, 8)
@@ -314,9 +353,9 @@ private struct JournalHomeView: View {
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(.black)
                 .frame(width: 60, height: 60)
-                .background(AppTheme.accentGreen)
+                .background(ThemePalette.accentGreen)
                 .clipShape(Circle())
-                .shadow(color: AppTheme.accentGreen.opacity(0.4), radius: 12, y: 6)
+                .shadow(color: ThemePalette.accentGreen.opacity(0.4), radius: 12, y: 6)
         }
         .padding(.trailing, 24)
         .padding(.bottom, 8)
@@ -333,21 +372,21 @@ private struct JournalHomeView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(label)
                 .font(.caption)
-                .foregroundStyle(AppTheme.secondaryText)
+                .foregroundStyle(ThemePalette.secondaryText)
 
             HStack(spacing: 4) {
                 if preferences.currency == .rub {
                     balanceTextField(placeholder: placeholder, text: text, isFocused: isFocused)
                     Text(prefix)
-                        .foregroundStyle(AppTheme.secondaryText)
+                        .foregroundStyle(ThemePalette.secondaryText)
                 } else {
                     Text(prefix)
-                        .foregroundStyle(AppTheme.secondaryText)
+                        .foregroundStyle(ThemePalette.secondaryText)
                     balanceTextField(placeholder: placeholder, text: text, isFocused: isFocused)
                 }
             }
             .padding(12)
-            .background(AppTheme.cardBackground)
+            .background(ThemePalette.cardBackground)
             .clipShape(RoundedRectangle(cornerRadius: 10))
         }
         .frame(maxWidth: .infinity)
@@ -362,12 +401,12 @@ private struct JournalHomeView: View {
         if let isFocused {
             TextField(placeholder, text: text)
                 .keyboardType(.decimalPad)
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
                 .focused(isFocused)
         } else {
             TextField(placeholder, text: text)
                 .keyboardType(.decimalPad)
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
         }
     }
 
@@ -471,7 +510,7 @@ struct TradesListView: View {
                             )
 
                             Rectangle()
-                                .fill(AppTheme.background)
+                                .fill(ThemePalette.background)
                                 .frame(height: 1)
                         }
 
@@ -503,7 +542,7 @@ struct TradesListView: View {
     private var selectionActionBar: some View {
         HStack(spacing: 16) {
             Button(preferences.t(.cancel), action: exitSelectionMode)
-                .foregroundStyle(AppTheme.secondaryText)
+                .foregroundStyle(ThemePalette.secondaryText)
 
             Spacer()
 
@@ -512,7 +551,7 @@ struct TradesListView: View {
                     .font(.body.weight(.semibold))
             }
             .disabled(selectedTradeIDs.isEmpty)
-            .foregroundStyle(selectedTradeIDs.isEmpty ? AppTheme.secondaryText : AppTheme.lossRed)
+            .foregroundStyle(selectedTradeIDs.isEmpty ? ThemePalette.secondaryText : ThemePalette.lossRed)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 14)
@@ -521,7 +560,7 @@ struct TradesListView: View {
                 .fill(.ultraThinMaterial)
                 .overlay {
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .stroke(Color.white.opacity(0.12), lineWidth: 1)
+                        .stroke(Color.primary.opacity(0.12), lineWidth: 1)
                 }
         }
         .padding(.horizontal, 16)
@@ -589,11 +628,11 @@ struct TradesListView: View {
             }
         )
         .font(.caption.weight(.semibold))
-        .foregroundStyle(AppTheme.secondaryText)
+        .foregroundStyle(ThemePalette.secondaryText)
         .textCase(.uppercase)
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
-        .background(AppTheme.background)
+        .background(ThemePalette.background)
         .contentShape(Rectangle())
         .onTapGesture {
             if isSelectionMode {
@@ -608,7 +647,7 @@ struct TradesListView: View {
         } description: {
             Text(preferences.t(.noTradesDescription))
         }
-        .foregroundStyle(AppTheme.secondaryText)
+        .foregroundStyle(ThemePalette.secondaryText)
         .frame(maxHeight: .infinity)
     }
 }
@@ -650,7 +689,7 @@ struct TradeTableRow: View {
     let trade: Trade
 
     private var profitLossColor: Color {
-        trade.profitLoss >= 0 ? AppTheme.profitGreen : AppTheme.lossRed
+        trade.profitLoss >= 0 ? ThemePalette.profitGreen : ThemePalette.lossRed
     }
 
     var body: some View {
@@ -658,14 +697,14 @@ struct TradeTableRow: View {
             ticker: {
                 Text(trade.displayTicker(using: preferences))
                     .font(.body.weight(.medium))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
             },
             date: {
                 Text(trade.closeDate, format: .dateTime.day().month(.abbreviated))
                     .font(.subheadline)
-                    .foregroundStyle(AppTheme.secondaryText)
+                    .foregroundStyle(ThemePalette.secondaryText)
                     .lineLimit(1)
             },
             amount: {
@@ -697,7 +736,7 @@ private struct SelectableTradeRow: View {
                 if isSelectionMode {
                     Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                         .font(.title3)
-                        .foregroundStyle(isSelected ? AppTheme.accentGreen : AppTheme.secondaryText)
+                        .foregroundStyle(isSelected ? ThemePalette.accentGreen : ThemePalette.secondaryText)
                         .frame(width: 28)
                         .transition(.scale.combined(with: .opacity))
                 }
@@ -707,11 +746,11 @@ private struct SelectableTradeRow: View {
             }
             .padding(.leading, isSelectionMode ? 12 : 0)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(AppTheme.cardBackground)
+            .background(ThemePalette.cardBackground)
             .overlay {
                 if isSelectionMode && isSelected {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .stroke(AppTheme.accentGreen.opacity(0.55), lineWidth: 1.5)
+                        .stroke(ThemePalette.accentGreen.opacity(0.55), lineWidth: 1.5)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 4)
                 }
@@ -738,6 +777,30 @@ private struct SelectableTradeRow: View {
                 )
             }
         }
+    }
+}
+
+private struct TrendLineView: View {
+    let color: Color
+
+    var body: some View {
+        GeometryReader { geometry in
+            let width = geometry.size.width
+            let height = geometry.size.height
+
+            Path { path in
+                path.move(to: CGPoint(x: width * 0.0, y: height * 0.82))
+                path.addLine(to: CGPoint(x: width * 0.32, y: height * 0.38))
+                path.addLine(to: CGPoint(x: width * 0.58, y: height * 0.64))
+                path.addLine(to: CGPoint(x: width * 1.0, y: height * 0.10))
+            }
+            .stroke(
+                color,
+                style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round)
+            )
+        }
+        .aspectRatio(1.5, contentMode: .fit)
+        .frame(height: 30)
     }
 }
 

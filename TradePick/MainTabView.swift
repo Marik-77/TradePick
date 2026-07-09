@@ -67,7 +67,7 @@ struct FloatingTabBar: View {
             .fill(.ultraThinMaterial)
             .overlay {
                 Capsule(style: .continuous)
-                    .stroke(Color.white.opacity(0.14), lineWidth: 1)
+                    .stroke(Color.primary.opacity(0.12), lineWidth: 1)
             }
             .shadow(color: Color.black.opacity(0.45), radius: 18, y: 10)
     }
@@ -83,14 +83,14 @@ struct FloatingTabBar: View {
             ZStack {
                 if isSelected {
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(Color.white.opacity(0.16))
+                        .fill(Color.primary.opacity(0.12))
                         .frame(width: 54, height: 42)
                 }
 
                 Image(systemName: tab.systemImage)
                     .font(.system(size: 21, weight: .semibold))
                     .symbolVariant(isSelected ? .fill : .none)
-                    .foregroundStyle(isSelected ? Color.white : AppTheme.secondaryText)
+                    .foregroundStyle(isSelected ? Color.primary : ThemePalette.secondaryText)
             }
             .frame(maxWidth: .infinity)
             .frame(height: 44)
@@ -104,7 +104,7 @@ struct FloatingTabBar: View {
         Button(action: onSettingsTap) {
             Image(systemName: "gearshape")
                 .font(.system(size: 21, weight: .semibold))
-                .foregroundStyle(AppTheme.secondaryText)
+                .foregroundStyle(ThemePalette.secondaryText)
                 .frame(maxWidth: .infinity)
                 .frame(height: 44)
                 .contentShape(Rectangle())
@@ -116,7 +116,7 @@ struct FloatingTabBar: View {
 
 #Preview {
     ZStack {
-        AppTheme.background.ignoresSafeArea()
+        ThemePalette.background.ignoresSafeArea()
 
         VStack {
             Spacer()

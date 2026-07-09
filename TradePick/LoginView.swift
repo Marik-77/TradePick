@@ -14,7 +14,7 @@ struct LoginView: View {
 
     var body: some View {
         ZStack {
-            AppTheme.background.ignoresSafeArea()
+            ThemePalette.background.ignoresSafeArea()
 
             VStack(spacing: 32) {
                 Spacer()
@@ -22,15 +22,15 @@ struct LoginView: View {
                 VStack(spacing: 12) {
                     Image(systemName: "chart.line.uptrend.xyaxis.circle.fill")
                         .font(.system(size: 72))
-                        .foregroundStyle(AppTheme.accentGreen)
+                        .foregroundStyle(ThemePalette.accentGreen)
 
                     Text("Tick")
                         .font(.system(size: 36, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.primary)
 
                     Text(preferences.t(.loginSubtitle))
                         .font(.subheadline)
-                        .foregroundStyle(AppTheme.secondaryText)
+                        .foregroundStyle(ThemePalette.secondaryText)
                 }
 
                 Spacer()
@@ -50,13 +50,13 @@ struct LoginView: View {
 
                     if authService.isLoading {
                         ProgressView()
-                            .tint(AppTheme.accentGreen)
+                            .tint(ThemePalette.accentGreen)
                     }
 
                     if let errorMessage = authService.errorMessage {
                         Text(errorMessage)
                             .font(.footnote)
-                            .foregroundStyle(AppTheme.lossRed)
+                            .foregroundStyle(ThemePalette.lossRed)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal)
                     }
@@ -65,7 +65,6 @@ struct LoginView: View {
                 .padding(.bottom, 48)
             }
         }
-        .preferredColorScheme(.dark)
     }
 }
 

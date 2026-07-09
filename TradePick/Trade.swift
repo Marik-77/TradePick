@@ -15,18 +15,21 @@ final class Trade {
     var profitLoss: Double = 0
     var strategy: String = TradeStrategy.breakout.rawValue
     var isBalanceAdjustment: Bool = false
+    var excludedFromStats: Bool = false
 
     init(
         ticker: String,
         closeDate: Date,
         profitLoss: Double,
         strategy: TradeStrategy = .breakout,
-        isBalanceAdjustment: Bool = false
+        isBalanceAdjustment: Bool = false,
+        excludedFromStats: Bool = false
     ) {
         self.ticker = ticker
         self.closeDate = closeDate
         self.profitLoss = profitLoss
         self.strategy = strategy.rawValue
         self.isBalanceAdjustment = isBalanceAdjustment
+        self.excludedFromStats = excludedFromStats
     }
 }

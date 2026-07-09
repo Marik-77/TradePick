@@ -90,10 +90,17 @@ struct SettingsView: View {
 
     var body: some View {
         ZStack {
-            AppTheme.background.ignoresSafeArea()
+            ThemePalette.background.ignoresSafeArea()
 
             Form {
                 Section {
+                    Picker(preferences.t(.theme), selection: $preferences.selectedTheme) {
+                        ForEach(AppTheme.allCases) { theme in
+                            Text(theme.title(language: preferences.language)).tag(theme)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+
                     Picker(preferences.t(.language), selection: $preferences.language) {
                         ForEach(AppLanguage.allCases) { language in
                             Text(language.displayName).tag(language)
@@ -155,8 +162,8 @@ struct SettingsView: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(
                                 cloudSyncManager.isSyncAvailable
-                                    ? AppTheme.profitGreen
-                                    : AppTheme.lossRed
+                                    ? ThemePalette.profitGreen
+                                    : ThemePalette.lossRed
                             )
                     }
 
@@ -166,16 +173,16 @@ struct SettingsView: View {
                                 .controlSize(.small)
                             Text(preferences.t(.iCloudChecking))
                                 .font(.footnote)
-                                .foregroundStyle(AppTheme.secondaryText)
+                                .foregroundStyle(ThemePalette.secondaryText)
                         }
                     } else if let reason = cloudSyncManager.status.unavailableReason {
                         Text(preferences.cloudSyncMessage(for: reason))
                             .font(.footnote)
-                            .foregroundStyle(AppTheme.secondaryText)
+                            .foregroundStyle(ThemePalette.secondaryText)
                     } else {
                         Text(preferences.t(.iCloudSyncEnabledDescription))
                             .font(.footnote)
-                            .foregroundStyle(AppTheme.secondaryText)
+                            .foregroundStyle(ThemePalette.secondaryText)
                     }
                 } header: {
                     Text(preferences.t(.iCloudSection))
@@ -184,11 +191,11 @@ struct SettingsView: View {
                 Section {
                     if biometricManager.isBiometricAvailable {
                         Toggle(biometricManager.biometricType.title, isOn: $biometricLockEnabled)
-                            .tint(AppTheme.accentGreen)
+                            .tint(ThemePalette.accentGreen)
                     } else {
                         Text(preferences.t(.biometricUnavailable))
                             .font(.footnote)
-                            .foregroundStyle(AppTheme.secondaryText)
+                            .foregroundStyle(ThemePalette.secondaryText)
                     }
                 } header: {
                     Text(preferences.t(.security))
@@ -200,7 +207,7 @@ struct SettingsView: View {
 
                 Section {
                     Toggle(preferences.t(.notifications), isOn: $notificationsEnabled)
-                        .tint(AppTheme.accentGreen)
+                        .tint(ThemePalette.accentGreen)
                         .onChange(of: notificationsEnabled) { _, _ in
                             Task { await applyNotificationSchedule() }
                         }
@@ -208,7 +215,7 @@ struct SettingsView: View {
                     if authorizationDenied {
                         Text(preferences.t(.notificationsDenied))
                             .font(.footnote)
-                            .foregroundStyle(AppTheme.lossRed)
+                            .foregroundStyle(ThemePalette.lossRed)
                     }
                 } header: {
                     Text(preferences.t(.reminders))
@@ -221,7 +228,7 @@ struct SettingsView: View {
                             selection: reminderTime,
                             displayedComponents: .hourAndMinute
                         )
-                        .tint(AppTheme.accentGreen)
+                        .tint(ThemePalette.accentGreen)
                         .environment(\.locale, preferences.language.locale)
                         .onChange(of: reminderHour) { _, _ in
                             Task { await applyNotificationSchedule() }
@@ -250,10 +257,8 @@ struct SettingsView: View {
         }
         .navigationTitle(preferences.t(.settingsTitle))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(AppTheme.background, for: .navigationBar)
+        .toolbarBackground(ThemePalette.background, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
-        .preferredColorScheme(.dark)
         .task {
             await applyNotificationSchedule()
             await cloudSyncManager.refreshAccountStatus(showWarningOnFailure: false)

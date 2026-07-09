@@ -19,21 +19,21 @@ struct BiometricLockOverlay: View {
         ZStack {
             Rectangle()
                 .fill(.ultraThickMaterial)
-                .background(AppTheme.background.opacity(0.92))
+                .background(ThemePalette.background.opacity(0.92))
                 .ignoresSafeArea()
 
             VStack(spacing: 20) {
                 Image(systemName: biometricType.systemImage)
                     .font(.system(size: 48))
-                    .foregroundStyle(AppTheme.accentGreen)
+                    .foregroundStyle(ThemePalette.accentGreen)
 
                 Text(preferences.t(.lockedTitle))
                     .font(.title2.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.primary)
 
                 Text(String(format: preferences.t(.lockedSubtitle), biometricType.title))
                     .font(.subheadline)
-                    .foregroundStyle(AppTheme.secondaryText)
+                    .foregroundStyle(ThemePalette.secondaryText)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 32)
 
@@ -49,7 +49,7 @@ struct BiometricLockOverlay: View {
                     .foregroundStyle(.black)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(AppTheme.accentGreen)
+                    .background(ThemePalette.accentGreen)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
                 .disabled(isAuthenticating)
@@ -59,7 +59,7 @@ struct BiometricLockOverlay: View {
                 if let errorMessage {
                     Text(errorMessage)
                         .font(.footnote)
-                        .foregroundStyle(AppTheme.lossRed)
+                        .foregroundStyle(ThemePalette.lossRed)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 32)
                 }

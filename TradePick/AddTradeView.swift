@@ -85,7 +85,7 @@ struct AddTradeView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                AppTheme.background
+                ThemePalette.background
                     .ignoresSafeArea()
                     .contentShape(Rectangle())
                     .onTapGesture(perform: dismissKeyboard)
@@ -137,7 +137,7 @@ struct AddTradeView: View {
                                 }
                             }
                             .pickerStyle(.menu)
-                            .tint(AppTheme.accentGreen)
+                            .tint(ThemePalette.accentGreen)
                         }
                     }
 
@@ -146,8 +146,8 @@ struct AddTradeView: View {
                             .font(.headline)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 16)
-                            .background(canSave ? AppTheme.accentGreen : AppTheme.cardBackground)
-                            .foregroundStyle(canSave ? Color.black : AppTheme.secondaryText)
+                            .background(canSave ? ThemePalette.accentGreen : ThemePalette.cardBackground)
+                            .foregroundStyle(canSave ? Color.black : ThemePalette.secondaryText)
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
                     .disabled(!canSave)
@@ -161,8 +161,8 @@ struct AddTradeView: View {
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 16)
-                                .background(AppTheme.lossRed.opacity(0.15))
-                                .foregroundStyle(AppTheme.lossRed)
+                                .background(ThemePalette.lossRed.opacity(0.15))
+                                .foregroundStyle(ThemePalette.lossRed)
                                 .clipShape(RoundedRectangle(cornerRadius: 14))
                         }
                     }
@@ -175,23 +175,21 @@ struct AddTradeView: View {
             }
             .navigationTitle(isEditing ? preferences.t(.editTrade) : preferences.t(.newTrade))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(AppTheme.background, for: .navigationBar)
+            .toolbarBackground(ThemePalette.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(preferences.t(.cancel)) { dismiss() }
-                        .foregroundStyle(AppTheme.secondaryText)
+                        .foregroundStyle(ThemePalette.secondaryText)
                 }
 
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
                     Button(preferences.t(.done), action: dismissKeyboard)
-                        .foregroundStyle(AppTheme.accentGreen)
+                        .foregroundStyle(ThemePalette.accentGreen)
                 }
             }
         }
-        .preferredColorScheme(.dark)
         .confirmationDialog(
             preferences.t(.deleteTradeTitle),
             isPresented: $showDeleteConfirmation,
@@ -232,10 +230,10 @@ struct AddTradeView: View {
                         .frame(width: 44, height: 44)
                         .background(
                             isAmountNegative
-                                ? AppTheme.lossRed.opacity(0.18)
-                                : AppTheme.profitGreen.opacity(0.18)
+                                ? ThemePalette.lossRed.opacity(0.18)
+                                : ThemePalette.profitGreen.opacity(0.18)
                         )
-                        .foregroundStyle(isAmountNegative ? AppTheme.lossRed : AppTheme.profitGreen)
+                        .foregroundStyle(isAmountNegative ? ThemePalette.lossRed : ThemePalette.profitGreen)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                 }
                 .buttonStyle(.plain)
@@ -320,13 +318,13 @@ struct AddTradeView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.subheadline)
-                .foregroundStyle(AppTheme.secondaryText)
+                .foregroundStyle(ThemePalette.secondaryText)
 
             content()
                 .padding(14)
-                .background(AppTheme.cardBackground)
+                .background(ThemePalette.cardBackground)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
         }
     }
 }

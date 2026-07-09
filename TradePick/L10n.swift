@@ -69,6 +69,7 @@ enum L10nKey {
     case language
     case currency
     case appearanceSection
+    case theme
     case iCloudUnavailableTitle
     case ok
     case lockedTitle
@@ -96,6 +97,28 @@ enum L10nKey {
     case noStatsDataDescription
     case chartAxisTime
     case chartAxisProfit
+    case statsPeriod
+    case statsFromDate
+    case statsToDate
+    case statsDeleteDataSection
+    case statsDeletePeriod
+    case statsDeleteDay
+    case statsDeletePeriodTitle
+    case statsDeletePeriodMessage
+    case statsDeleteDayTitle
+    case statsDeleteDayMessage
+    case statsResetDataSection
+    case statsMonth
+    case statsResetMonth
+    case statsResetDay
+    case statsResetAll
+    case statsResetMonthTitle
+    case statsResetMonthMessage
+    case statsResetDayTitle
+    case statsResetDayMessage
+    case statsResetAllTitle
+    case statsResetAllMessage
+    case statsResetAction
     case heatmapTab
     case heatmapTitle
     case heatmapLegendProfit
@@ -194,6 +217,7 @@ enum L10n {
         case .language: "Язык"
         case .currency: "Валюта"
         case .appearanceSection: "Отображение"
+        case .theme: "Тема"
         case .iCloudUnavailableTitle: "Синхронизация недоступна"
         case .ok: "OK"
         case .lockedTitle: "Tick заблокирован"
@@ -221,6 +245,28 @@ enum L10n {
         case .noStatsDataDescription: "Добавьте сделки, чтобы увидеть статистику"
         case .chartAxisTime: "Время"
         case .chartAxisProfit: "Прибыль"
+        case .statsPeriod: "Период"
+        case .statsFromDate: "С"
+        case .statsToDate: "По"
+        case .statsDeleteDataSection: "Удаление данных"
+        case .statsDeletePeriod: "Удалить за период"
+        case .statsDeleteDay: "Удалить за день"
+        case .statsDeletePeriodTitle: "Удалить данные за период?"
+        case .statsDeletePeriodMessage: "Удалить данные за выбранный период? Это действие необратимо."
+        case .statsDeleteDayTitle: "Удалить данные за день?"
+        case .statsDeleteDayMessage: "Удалить все записи за выбранный день? Это действие необратимо."
+        case .statsResetDataSection: "Сброс статистики"
+        case .statsMonth: "Месяц"
+        case .statsResetMonth: "Сбросить за месяц"
+        case .statsResetDay: "Сбросить за день"
+        case .statsResetAll: "Сбросить полностью"
+        case .statsResetMonthTitle: "Сбросить статистику за месяц?"
+        case .statsResetMonthMessage: "Сделки за выбранный месяц исчезнут из статистики, но останутся в дневнике."
+        case .statsResetDayTitle: "Сбросить статистику за день?"
+        case .statsResetDayMessage: "Сделки за выбранный день исчезнут из статистики, но останутся в дневнике."
+        case .statsResetAllTitle: "Сбросить всю статистику?"
+        case .statsResetAllMessage: "Все сделки исчезнут из статистики, но останутся в дневнике."
+        case .statsResetAction: "Сбросить"
         case .heatmapTab: "Календарь"
         case .heatmapTitle: "Календарь P/L"
         case .heatmapLegendProfit: "Прибыль"
@@ -310,6 +356,7 @@ enum L10n {
         case .language: "Language"
         case .currency: "Currency"
         case .appearanceSection: "Display"
+        case .theme: "Theme"
         case .iCloudUnavailableTitle: "Sync Unavailable"
         case .ok: "OK"
         case .lockedTitle: "Tick Locked"
@@ -337,6 +384,28 @@ enum L10n {
         case .noStatsDataDescription: "Add trades to see your statistics"
         case .chartAxisTime: "Time"
         case .chartAxisProfit: "Profit"
+        case .statsPeriod: "Period"
+        case .statsFromDate: "From"
+        case .statsToDate: "To"
+        case .statsDeleteDataSection: "Delete Data"
+        case .statsDeletePeriod: "Delete Period Data"
+        case .statsDeleteDay: "Delete Day Data"
+        case .statsDeletePeriodTitle: "Delete Period Data?"
+        case .statsDeletePeriodMessage: "Delete data for the selected period? This action cannot be undone."
+        case .statsDeleteDayTitle: "Delete Day Data?"
+        case .statsDeleteDayMessage: "Delete all entries for the selected day? This action cannot be undone."
+        case .statsResetDataSection: "Reset Statistics"
+        case .statsMonth: "Month"
+        case .statsResetMonth: "Reset Month"
+        case .statsResetDay: "Reset Day"
+        case .statsResetAll: "Reset All"
+        case .statsResetMonthTitle: "Reset statistics for this month?"
+        case .statsResetMonthMessage: "Trades for the selected month will be hidden from statistics but remain in the journal."
+        case .statsResetDayTitle: "Reset statistics for this day?"
+        case .statsResetDayMessage: "Trades for the selected day will be hidden from statistics but remain in the journal."
+        case .statsResetAllTitle: "Reset all statistics?"
+        case .statsResetAllMessage: "All trades will be hidden from statistics but remain in the journal."
+        case .statsResetAction: "Reset"
         case .heatmapTab: "Calendar"
         case .heatmapTitle: "P/L Calendar"
         case .heatmapLegendProfit: "Profit"
