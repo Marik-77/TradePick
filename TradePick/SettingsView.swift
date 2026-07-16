@@ -105,6 +105,9 @@ struct SettingsView: View {
                         }
                     }
                     .pickerStyle(.segmented)
+                    .onChange(of: preferences.selectedTheme) { _, _ in
+                        WidgetSnapshotSync.update(from: modelContext)
+                    }
 
                     Picker(preferences.t(.language), selection: $preferences.language) {
                         ForEach(AppLanguage.allCases) { language in
@@ -116,6 +119,9 @@ struct SettingsView: View {
                         ForEach(AppCurrency.allCases) { currency in
                             Text(currency.title(language: preferences.language)).tag(currency)
                         }
+                    }
+                    .onChange(of: preferences.currency) { _, _ in
+                        WidgetSnapshotSync.update(from: modelContext)
                     }
                 } header: {
                     Text(preferences.t(.appearanceSection))

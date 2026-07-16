@@ -418,6 +418,7 @@ private struct JournalHomeView: View {
     private func saveStartingBalanceFromField() {
         let parsed = Double(balanceFieldText.replacingOccurrences(of: ",", with: ".")) ?? 0
         MonthlyBalanceStore.setStartingBalance(parsed, for: selectedMonth)
+        WidgetSnapshotSync.update(from: modelContext)
     }
 
     private func shiftMonth(by value: Int) {

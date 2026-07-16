@@ -97,6 +97,9 @@ final class TradeService {
     private func saveChanges() {
         guard modelContext.hasChanges else { return }
         try? modelContext.save()
-        Task { await ReminderSettings.syncSchedule(modelContext: modelContext) }
+        Task {
+            await ReminderSettings.syncSchedule(modelContext: modelContext)
+            WidgetSnapshotSync.update(from: modelContext)
+        }
     }
 }

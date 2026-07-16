@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		3E623AE62FF7AE7A00DBE230 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 3E623A912FF7AC8900DBE230 /* FirebaseAuth */; };
 		3E623AE72FF7AE7A00DBE230 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3E623A922FF7AC8900DBE230 /* FirebaseCore */; };
+		3E623B092FF7AC8900DBE231 /* TickWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3E623B012FF7AC8900DBE231 /* TickWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -26,13 +27,35 @@
 			remoteGlobalIDString = 3E623A5C2FF7AC8800DBE230;
 			remoteInfo = TradePick;
 		};
+		3E623B0A2FF7AC8900DBE231 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3E623A552FF7AC8800DBE230 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3E623B022FF7AC8900DBE231;
+			remoteInfo = TickWidgetExtension;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		3E623A5D2FF7AC8800DBE230 /* TradePick.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TradePick.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3E623A6C2FF7AC8900DBE230 /* TradePickTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TradePickTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3E623A762FF7AC8900DBE230 /* TradePickUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TradePickUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E623B012FF7AC8900DBE231 /* TickWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TickWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3E623B082FF7AC8900DBE231 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3E623B092FF7AC8900DBE231 /* TickWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
 		3E5DF4192FFB056200B9E670 /* Exceptions for "TradePick" folder in "TradePick" target */ = {
@@ -42,6 +65,13 @@
 				Untitled.swift,
 			);
 			target = 3E623A5C2FF7AC8800DBE230 /* TradePick */;
+		};
+		3E623B0F2FF7AC8900DBE231 /* Exceptions for "TickWidget" folder in "TickWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 3E623B022FF7AC8900DBE231 /* TickWidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -62,6 +92,19 @@
 		3E623A792FF7AC8900DBE230 /* TradePickUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = TradePickUITests;
+			sourceTree = "<group>";
+		};
+		3E623B032FF7AC8900DBE231 /* TickWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				3E623B0F2FF7AC8900DBE231 /* Exceptions for "TickWidget" folder in "TickWidgetExtension" target */,
+			);
+			path = TickWidget;
+			sourceTree = "<group>";
+		};
+		3E623B042FF7AC8900DBE231 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -90,6 +133,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		3E623B062FF7AC8900DBE231 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -97,6 +147,8 @@
 			isa = PBXGroup;
 			children = (
 				3E623A5F2FF7AC8800DBE230 /* TradePick */,
+				3E623B042FF7AC8900DBE231 /* Shared */,
+				3E623B032FF7AC8900DBE231 /* TickWidget */,
 				3E623A6F2FF7AC8900DBE230 /* TradePickTests */,
 				3E623A792FF7AC8900DBE230 /* TradePickUITests */,
 				3E623A5E2FF7AC8800DBE230 /* Products */,
@@ -107,6 +159,7 @@
 			isa = PBXGroup;
 			children = (
 				3E623A5D2FF7AC8800DBE230 /* TradePick.app */,
+				3E623B012FF7AC8900DBE231 /* TickWidgetExtension.appex */,
 				3E623A6C2FF7AC8900DBE230 /* TradePickTests.xctest */,
 				3E623A762FF7AC8900DBE230 /* TradePickUITests.xctest */,
 			);
@@ -123,13 +176,16 @@
 				3E623A592FF7AC8800DBE230 /* Sources */,
 				3E623A5A2FF7AC8800DBE230 /* Frameworks */,
 				3E623A5B2FF7AC8800DBE230 /* Resources */,
+				3E623B082FF7AC8900DBE231 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				3E623B0B2FF7AC8900DBE231 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				3E623A5F2FF7AC8800DBE230 /* TradePick */,
+				3E623B042FF7AC8900DBE231 /* Shared */,
 			);
 			name = TradePick;
 			packageProductDependencies = (
@@ -186,6 +242,29 @@
 			productReference = 3E623A762FF7AC8900DBE230 /* TradePickUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		3E623B022FF7AC8900DBE231 /* TickWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3E623B0C2FF7AC8900DBE231 /* Build configuration list for PBXNativeTarget "TickWidgetExtension" */;
+			buildPhases = (
+				3E623B052FF7AC8900DBE231 /* Sources */,
+				3E623B062FF7AC8900DBE231 /* Frameworks */,
+				3E623B072FF7AC8900DBE231 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				3E623B032FF7AC8900DBE231 /* TickWidget */,
+				3E623B042FF7AC8900DBE231 /* Shared */,
+			);
+			name = TickWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = TickWidgetExtension;
+			productReference = 3E623B012FF7AC8900DBE231 /* TickWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -207,6 +286,9 @@
 						CreatedOnToolsVersion = 26.3;
 						TestTargetID = 3E623A5C2FF7AC8800DBE230;
 					};
+					3E623B022FF7AC8900DBE231 = {
+						CreatedOnToolsVersion = 26.3;
+					};
 				};
 			};
 			buildConfigurationList = 3E623A582FF7AC8800DBE230 /* Build configuration list for PBXProject "TradePick" */;
@@ -227,6 +309,7 @@
 			projectRoot = "";
 			targets = (
 				3E623A5C2FF7AC8800DBE230 /* TradePick */,
+				3E623B022FF7AC8900DBE231 /* TickWidgetExtension */,
 				3E623A6B2FF7AC8900DBE230 /* TradePickTests */,
 				3E623A752FF7AC8900DBE230 /* TradePickUITests */,
 			);
@@ -249,6 +332,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		3E623A742FF7AC8900DBE230 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3E623B072FF7AC8900DBE231 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -279,6 +369,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		3E623B052FF7AC8900DBE231 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -291,6 +388,11 @@
 			isa = PBXTargetDependency;
 			target = 3E623A5C2FF7AC8800DBE230 /* TradePick */;
 			targetProxy = 3E623A772FF7AC8900DBE230 /* PBXContainerItemProxy */;
+		};
+		3E623B0B2FF7AC8900DBE231 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3E623B022FF7AC8900DBE231 /* TickWidgetExtension */;
+			targetProxy = 3E623B0A2FF7AC8900DBE231 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -568,6 +670,60 @@
 			};
 			name = Release;
 		};
+		3E623B0D2FF7AC8900DBE231 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TickWidget/TickWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = J86BJ588QT;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TickWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Tick;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.markpetrov.TradePick.TickWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3E623B0E2FF7AC8900DBE231 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TickWidget/TickWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = J86BJ588QT;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TickWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Tick;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.markpetrov.TradePick.TickWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -603,6 +759,15 @@
 			buildConfigurations = (
 				3E623A872FF7AC8900DBE230 /* Debug */,
 				3E623A882FF7AC8900DBE230 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3E623B0C2FF7AC8900DBE231 /* Build configuration list for PBXNativeTarget "TickWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E623B0D2FF7AC8900DBE231 /* Debug */,
+				3E623B0E2FF7AC8900DBE231 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

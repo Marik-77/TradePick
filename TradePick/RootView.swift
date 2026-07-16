@@ -51,6 +51,7 @@ struct RootView: View {
         .task {
             await cloudSyncManager.refreshAccountStatus(showWarningOnFailure: true)
             await ReminderSettings.applyStoredSchedule(modelContext: modelContext)
+            WidgetSnapshotSync.update(from: modelContext)
         }
         .onReceive(NotificationCenter.default.publisher(for: Notification.Name.CKAccountChanged)) { _ in
             Task {
