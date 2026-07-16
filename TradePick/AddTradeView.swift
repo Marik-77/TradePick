@@ -18,6 +18,7 @@ private enum TradeEntryKind: String, CaseIterable, Identifiable {
 
 struct AddTradeView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.tickColorScheme) private var tickColorScheme
     @Bindable private var preferences = AppPreferences.shared
 
     private let trade: Trade?
@@ -85,7 +86,7 @@ struct AddTradeView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                ThemePalette.background
+                ThemePalette.background(for: tickColorScheme)
                     .ignoresSafeArea()
                     .contentShape(Rectangle())
                     .onTapGesture(perform: dismissKeyboard)
@@ -146,7 +147,7 @@ struct AddTradeView: View {
                             .font(.headline)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 16)
-                            .background(canSave ? ThemePalette.accentGreen : ThemePalette.cardBackground)
+                            .background(canSave ? ThemePalette.accentGreen : ThemePalette.cardBackground(for: tickColorScheme))
                             .foregroundStyle(canSave ? Color.black : ThemePalette.secondaryText)
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
@@ -175,8 +176,7 @@ struct AddTradeView: View {
             }
             .navigationTitle(isEditing ? preferences.t(.editTrade) : preferences.t(.newTrade))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(ThemePalette.background, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .tickNavigationBar()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(preferences.t(.cancel)) { dismiss() }
@@ -322,7 +322,7 @@ struct AddTradeView: View {
 
             content()
                 .padding(14)
-                .background(ThemePalette.cardBackground)
+                .background(ThemePalette.cardBackground(for: tickColorScheme))
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .foregroundStyle(.primary)
         }

@@ -116,7 +116,7 @@ struct FloatingTabBar: View {
 
 #Preview {
     ZStack {
-        ThemePalette.background.ignoresSafeArea()
+        ThemePalette.background(for: .light).ignoresSafeArea()
 
         VStack {
             Spacer()

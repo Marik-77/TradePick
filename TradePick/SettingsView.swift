@@ -34,10 +34,12 @@ enum ReminderSettingsStorage {
     static let reminderMinuteKey = "reminderMinute"
     static let reminderFrequencyKey = "reminderFrequency"
     static let reminderWeekdayKey = "reminderWeekday"
+    static let disableIfRecordedKey = "disableNotificationIfTradesRecorded"
 }
 
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.tickColorScheme) private var tickColorScheme
     @Environment(AuthService.self) private var authService
     @Environment(BiometricManager.self) private var biometricManager
     @Environment(CloudSyncManager.self) private var cloudSyncManager
@@ -60,6 +62,9 @@ struct SettingsView: View {
 
     @AppStorage(ReminderSettingsStorage.reminderWeekdayKey)
     private var reminderWeekday = Calendar.current.component(.weekday, from: Date())
+
+    @AppStorage(ReminderSettingsStorage.disableIfRecordedKey)
+    private var disableIfRecorded = false
 
     @State private var authorizationDenied = false
     @State private var showCSVExporter = false
@@ -90,7 +95,7 @@ struct SettingsView: View {
 
     var body: some View {
         ZStack {
-            ThemePalette.background.ignoresSafeArea()
+            ThemePalette.background(for: tickColorScheme).ignoresSafeArea()
 
             Form {
                 Section {
@@ -248,6 +253,12 @@ struct SettingsView: View {
                             }
                             Task { await applyNotificationSchedule() }
                         }
+
+                        Toggle(preferences.t(.disableNotificationIfTradesRecorded), isOn: $disableIfRecorded)
+                            .tint(ThemePalette.accentGreen)
+                            .onChange(of: disableIfRecorded) { _, _ in
+                                Task { await applyNotificationSchedule() }
+                            }
                     } header: {
                         Text(preferences.t(.schedule))
                     }
@@ -257,8 +268,7 @@ struct SettingsView: View {
         }
         .navigationTitle(preferences.t(.settingsTitle))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(ThemePalette.background, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .tickNavigationBar()
         .task {
             await applyNotificationSchedule()
             await cloudSyncManager.refreshAccountStatus(showWarningOnFailure: false)
@@ -312,30 +322,11 @@ struct SettingsView: View {
     @MainActor
     private func applyNotificationSchedule() async {
         authorizationDenied = false
-        let manager = NotificationManager.shared
-
-        guard notificationsEnabled else {
-            manager.clearAllScheduledNotifications()
-            return
-        }
-
-        do {
-            let frequency = ReminderFrequency(rawValue: reminderFrequencyRaw) ?? .daily
-            try await manager.rescheduleReminders(
-                title: "Tick",
-                body: preferences.language == .ru
-                    ? "Пора записать сделки"
-                    : "Time to log your trades",
-                hour: reminderHour,
-                minute: reminderMinute,
-                repeatInterval: frequency.repeatInterval(weekday: reminderWeekday)
-            )
-        } catch NotificationManagerError.authorizationDenied {
-            authorizationDenied = true
-            notificationsEnabled = false
-            manager.clearAllScheduledNotifications()
-        } catch {
-            authorizationDenied = true
+        await ReminderSettings.syncSchedule(modelContext: modelContext) { denied in
+            authorizationDenied = denied
+            if denied {
+                notificationsEnabled = false
+            }
         }
     }
 
@@ -431,7 +422,16 @@ struct SettingsView: View {
 }
 
 enum ReminderSettings {
-    static func applyStoredSchedule() async {
+    @MainActor
+    static func applyStoredSchedule(modelContext: ModelContext) async {
+        await syncSchedule(modelContext: modelContext)
+    }
+
+    @MainActor
+    static func syncSchedule(
+        modelContext: ModelContext,
+        onAuthorizationDenied: ((Bool) -> Void)? = nil
+    ) async {
         let defaults = UserDefaults.standard
         let enabled = defaults.bool(forKey: ReminderSettingsStorage.notificationsEnabledKey)
 
@@ -449,6 +449,9 @@ enum ReminderSettings {
             ?? Calendar.current.component(.weekday, from: Date())
         let language = AppLanguage(rawValue: defaults.string(forKey: AppSettingsStorage.languageKey) ?? "")
             ?? .ru
+        let disableIfRecorded = defaults.bool(forKey: ReminderSettingsStorage.disableIfRecordedKey)
+        let hasTradesToday = TradeQuery.hasTradesToday(in: modelContext)
+        let skipToday = disableIfRecorded && hasTradesToday
 
         do {
             try await NotificationManager.shared.rescheduleReminders(
@@ -456,11 +459,17 @@ enum ReminderSettings {
                 body: language == .ru ? "Пора записать сделки" : "Time to log your trades",
                 hour: hour,
                 minute: minute,
-                repeatInterval: frequency.repeatInterval(weekday: weekday)
+                repeatInterval: frequency.repeatInterval(weekday: weekday),
+                useSmartScheduling: disableIfRecorded,
+                skipToday: skipToday
             )
-        } catch {
+            onAuthorizationDenied?(false)
+        } catch NotificationManagerError.authorizationDenied {
             defaults.set(false, forKey: ReminderSettingsStorage.notificationsEnabledKey)
             NotificationManager.shared.clearAllScheduledNotifications()
+            onAuthorizationDenied?(true)
+        } catch {
+            onAuthorizationDenied?(true)
         }
     }
 }

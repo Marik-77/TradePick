@@ -81,7 +81,8 @@ final class NotificationManager {
                 title: title,
                 body: body,
                 hour: hour,
-                minute: minute
+                minute: minute,
+                skipToday: false
             )
         case .daily, .weekly:
             let request = try makeRepeatingRequest(
@@ -101,9 +102,24 @@ final class NotificationManager {
         body: String,
         hour: Int,
         minute: Int,
-        repeatInterval: NotificationRepeatInterval
+        repeatInterval: NotificationRepeatInterval,
+        useSmartScheduling: Bool = false,
+        skipToday: Bool = false
     ) async throws {
         clearAllScheduledNotifications()
+
+        if useSmartScheduling {
+            try await scheduleRollingReminders(
+                title: title,
+                body: body,
+                hour: hour,
+                minute: minute,
+                repeatInterval: repeatInterval,
+                skipToday: skipToday
+            )
+            return
+        }
+
         try await scheduleNotification(
             identifier: "\(reminderIdentifierPrefix).main",
             title: title,
@@ -192,42 +208,206 @@ final class NotificationManager {
         )
     }
 
+    private func scheduleRollingReminders(
+        title: String,
+        body: String,
+        hour: Int,
+        minute: Int,
+        repeatInterval: NotificationRepeatInterval,
+        skipToday: Bool
+    ) async throws {
+        try validateTime(hour: hour, minute: minute, repeatInterval: repeatInterval)
+
+        let granted = await requestAuthorizationIfNeeded()
+        guard granted else {
+            throw NotificationManagerError.authorizationDenied
+        }
+
+        switch repeatInterval {
+        case .everyTwoDays:
+            try await scheduleEveryTwoDaysNotifications(
+                title: title,
+                body: body,
+                hour: hour,
+                minute: minute,
+                skipToday: skipToday
+            )
+        case .daily:
+            try await scheduleDailyNotifications(
+                title: title,
+                body: body,
+                hour: hour,
+                minute: minute,
+                skipToday: skipToday
+            )
+        case .weekly(let weekday):
+            try await scheduleWeeklyNotifications(
+                title: title,
+                body: body,
+                hour: hour,
+                minute: minute,
+                weekday: weekday,
+                skipToday: skipToday
+            )
+        }
+    }
+
+    private func scheduleDailyNotifications(
+        title: String,
+        body: String,
+        hour: Int,
+        minute: Int,
+        skipToday: Bool,
+        count: Int = 45
+    ) async throws {
+        let calendar = Calendar.current
+        var nextDate = firstReminderDate(
+            hour: hour,
+            minute: minute,
+            calendar: calendar,
+            skipToday: skipToday
+        )
+
+        for index in 0..<count {
+            try await addOneOffReminder(
+                identifier: "\(reminderIdentifierPrefix).\(index)",
+                title: title,
+                body: body,
+                date: nextDate,
+                calendar: calendar
+            )
+
+            guard let advanced = calendar.date(byAdding: .day, value: 1, to: nextDate) else { break }
+            nextDate = advanced
+        }
+    }
+
     private func scheduleEveryTwoDaysNotifications(
         title: String,
         body: String,
         hour: Int,
-        minute: Int
+        minute: Int,
+        skipToday: Bool
     ) async throws {
         let calendar = Calendar.current
-        var nextDate = nextOccurrence(hour: hour, minute: minute, calendar: calendar)
+        var nextDate = firstReminderDate(
+            hour: hour,
+            minute: minute,
+            calendar: calendar,
+            skipToday: skipToday
+        )
 
         for index in 0..<30 {
-            let components = calendar.dateComponents(
-                [.year, .month, .day, .hour, .minute],
-                from: nextDate
-            )
-
-            let content = UNMutableNotificationContent()
-            content.title = title
-            content.body = body
-            content.sound = .default
-
-            let trigger = UNCalendarNotificationTrigger(
-                dateMatching: components,
-                repeats: false
-            )
-
-            let request = UNNotificationRequest(
+            try await addOneOffReminder(
                 identifier: "\(reminderIdentifierPrefix).\(index)",
-                content: content,
-                trigger: trigger
+                title: title,
+                body: body,
+                date: nextDate,
+                calendar: calendar
             )
-
-            try await center.add(request)
 
             guard let advanced = calendar.date(byAdding: .day, value: 2, to: nextDate) else { break }
             nextDate = advanced
         }
+    }
+
+    private func scheduleWeeklyNotifications(
+        title: String,
+        body: String,
+        hour: Int,
+        minute: Int,
+        weekday: Int,
+        skipToday: Bool,
+        count: Int = 12
+    ) async throws {
+        let calendar = Calendar.current
+        var nextDate = firstWeeklyReminderDate(
+            hour: hour,
+            minute: minute,
+            weekday: weekday,
+            calendar: calendar,
+            skipToday: skipToday
+        )
+
+        for index in 0..<count {
+            try await addOneOffReminder(
+                identifier: "\(reminderIdentifierPrefix).\(index)",
+                title: title,
+                body: body,
+                date: nextDate,
+                calendar: calendar
+            )
+
+            guard let advanced = calendar.date(byAdding: .weekOfYear, value: 1, to: nextDate) else { break }
+            nextDate = advanced
+        }
+    }
+
+    private func addOneOffReminder(
+        identifier: String,
+        title: String,
+        body: String,
+        date: Date,
+        calendar: Calendar
+    ) async throws {
+        let components = calendar.dateComponents(
+            [.year, .month, .day, .hour, .minute],
+            from: date
+        )
+
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        content.sound = .default
+
+        let trigger = UNCalendarNotificationTrigger(
+            dateMatching: components,
+            repeats: false
+        )
+
+        let request = UNNotificationRequest(
+            identifier: identifier,
+            content: content,
+            trigger: trigger
+        )
+
+        try await center.add(request)
+    }
+
+    private func firstReminderDate(
+        hour: Int,
+        minute: Int,
+        calendar: Calendar,
+        skipToday: Bool
+    ) -> Date {
+        var candidate = nextOccurrence(hour: hour, minute: minute, calendar: calendar)
+
+        if skipToday, calendar.isDateInToday(candidate) {
+            candidate = calendar.date(byAdding: .day, value: 1, to: candidate) ?? candidate
+        }
+
+        return candidate
+    }
+
+    private func firstWeeklyReminderDate(
+        hour: Int,
+        minute: Int,
+        weekday: Int,
+        calendar: Calendar,
+        skipToday: Bool
+    ) -> Date {
+        var candidate = nextWeeklyOccurrence(
+            hour: hour,
+            minute: minute,
+            weekday: weekday,
+            calendar: calendar
+        )
+
+        if skipToday, calendar.isDateInToday(candidate) {
+            candidate = calendar.date(byAdding: .weekOfYear, value: 1, to: candidate) ?? candidate
+        }
+
+        return candidate
     }
 
     private func nextOccurrence(hour: Int, minute: Int, calendar: Calendar) -> Date {
@@ -242,6 +422,34 @@ final class NotificationManager {
 
         if candidate <= Date() {
             candidate = calendar.date(byAdding: .day, value: 1, to: candidate) ?? candidate
+        }
+
+        return candidate
+    }
+
+    private func nextWeeklyOccurrence(
+        hour: Int,
+        minute: Int,
+        weekday: Int,
+        calendar: Calendar
+    ) -> Date {
+        var components = DateComponents()
+        components.hour = hour
+        components.minute = minute
+        components.second = 0
+        components.weekday = weekday
+
+        let now = Date()
+        guard var candidate = calendar.nextDate(
+            after: now,
+            matching: components,
+            matchingPolicy: .nextTime
+        ) else {
+            return nextOccurrence(hour: hour, minute: minute, calendar: calendar)
+        }
+
+        if calendar.isDate(candidate, inSameDayAs: now), candidate <= now {
+            candidate = calendar.date(byAdding: .weekOfYear, value: 1, to: candidate) ?? candidate
         }
 
         return candidate

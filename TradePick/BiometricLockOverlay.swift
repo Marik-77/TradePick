@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct BiometricLockOverlay: View {
+    @Environment(\.tickColorScheme) private var tickColorScheme
     @Bindable private var preferences = AppPreferences.shared
 
     let biometricType: BiometricType
@@ -19,7 +20,7 @@ struct BiometricLockOverlay: View {
         ZStack {
             Rectangle()
                 .fill(.ultraThickMaterial)
-                .background(ThemePalette.background.opacity(0.92))
+                .background(ThemePalette.background(for: tickColorScheme).opacity(0.92))
                 .ignoresSafeArea()
 
             VStack(spacing: 20) {

@@ -10,6 +10,7 @@ import SwiftData
 import SwiftUI
 
 struct RootView: View {
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @Bindable private var preferences = AppPreferences.shared
 
@@ -49,6 +50,7 @@ struct RootView: View {
         .animation(.easeInOut(duration: 0.2), value: shouldShowLockOverlay)
         .task {
             await cloudSyncManager.refreshAccountStatus(showWarningOnFailure: true)
+            await ReminderSettings.applyStoredSchedule(modelContext: modelContext)
         }
         .onReceive(NotificationCenter.default.publisher(for: Notification.Name.CKAccountChanged)) { _ in
             Task {

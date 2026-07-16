@@ -23,9 +23,6 @@ struct TickApp: App {
         WindowGroup {
             if let sharedModelContainer {
                 RootView()
-                    .task {
-                        await ReminderSettings.applyStoredSchedule()
-                    }
                     .modelContainer(sharedModelContainer)
                     .appEnvironment()
             } else {

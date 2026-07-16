@@ -57,6 +57,7 @@ enum L10nKey {
     case biometricFooter
     case notifications
     case notificationsDenied
+    case disableNotificationIfTradesRecorded
     case reminders
     case schedule
     case time
@@ -205,6 +206,7 @@ enum L10n {
         case .biometricFooter: "При включении приложение запросит биометрию один раз при запуске."
         case .notifications: "Уведомления"
         case .notificationsDenied: "Разрешите уведомления в настройках iOS."
+        case .disableNotificationIfTradesRecorded: "Не присылать уведомление, если сделки за сегодня уже записаны"
         case .reminders: "Напоминания"
         case .schedule: "Расписание"
         case .time: "Время"
@@ -344,6 +346,7 @@ enum L10n {
         case .biometricFooter: "When enabled, the app asks for biometrics once at launch."
         case .notifications: "Notifications"
         case .notificationsDenied: "Allow notifications in iOS Settings."
+        case .disableNotificationIfTradesRecorded: "Don't notify if today's trades are already logged"
         case .reminders: "Reminders"
         case .schedule: "Schedule"
         case .time: "Time"

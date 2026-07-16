@@ -8,11 +8,12 @@
 import SwiftUI
 
 struct DataStoreErrorView: View {
+    @Environment(\.tickColorScheme) private var tickColorScheme
     @Bindable private var preferences = AppPreferences.shared
 
     var body: some View {
         ZStack {
-            ThemePalette.background.ignoresSafeArea()
+            ThemePalette.background(for: tickColorScheme).ignoresSafeArea()
 
             VStack(spacing: 16) {
                 Image(systemName: "externaldrive.badge.exclamationmark")

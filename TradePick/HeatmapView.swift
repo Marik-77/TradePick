@@ -136,6 +136,7 @@ private struct HeatmapDayCell: View {
 
 struct HeatmapScreenView: View {
     @Query(sort: \Trade.closeDate, order: .reverse) private var allTrades: [Trade]
+    @Environment(\.tickColorScheme) private var tickColorScheme
     @Bindable private var preferences = AppPreferences.shared
 
     @State private var selectedMonth = Date()
@@ -157,16 +158,15 @@ struct HeatmapScreenView: View {
                         selectedDay = SelectedHeatmapDay(date: date)
                     }
                     .padding(16)
-                    .background(ThemePalette.cardBackground)
+                    .background(ThemePalette.cardBackground(for: tickColorScheme))
                     .clipShape(RoundedRectangle(cornerRadius: 16))
                 }
                 .padding(20)
             }
-            .background(ThemePalette.background.ignoresSafeArea(edges: [.top, .horizontal]))
+            .background(ThemePalette.background(for: tickColorScheme).ignoresSafeArea(edges: [.top, .horizontal]))
             .navigationTitle(preferences.t(.heatmapTitle))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(ThemePalette.background, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .tickNavigationBar()
         }
         .sheet(item: $selectedDay) { day in
             DayTradesSheet(
@@ -215,6 +215,7 @@ struct HeatmapScreenView: View {
 
 private struct DayTradesSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.tickColorScheme) private var tickColorScheme
     @Bindable private var preferences = AppPreferences.shared
 
     let date: Date
@@ -233,7 +234,7 @@ private struct DayTradesSheet: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                ThemePalette.background.ignoresSafeArea()
+                ThemePalette.background(for: tickColorScheme).ignoresSafeArea()
 
                 if trades.isEmpty {
                     ContentUnavailableView {
@@ -253,14 +254,14 @@ private struct DayTradesSheet: View {
                                     .font(.headline.weight(.semibold))
                                     .foregroundStyle(dailyTotalColor)
                             }
-                            .listRowBackground(ThemePalette.cardBackground)
+                            .listRowBackground(ThemePalette.cardBackground(for: tickColorScheme))
                         }
 
                         Section {
                             ForEach(trades) { trade in
                                 DayTradeRow(trade: trade)
-                                    .listRowBackground(ThemePalette.cardBackground)
-                                    .listRowSeparatorTint(ThemePalette.background)
+                                    .listRowBackground(ThemePalette.cardBackground(for: tickColorScheme))
+                                    .listRowSeparatorTint(ThemePalette.background(for: tickColorScheme))
                             }
                         }
                     }
@@ -270,8 +271,7 @@ private struct DayTradesSheet: View {
             }
             .navigationTitle(date.formatted(.dateTime.day().month(.wide).year().locale(preferences.language.locale)))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(ThemePalette.background, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .tickNavigationBar()
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(preferences.t(.done)) { dismiss() }
