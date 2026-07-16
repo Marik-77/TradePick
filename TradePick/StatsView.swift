@@ -12,6 +12,7 @@ import SwiftUI
 struct StatsView: View {
     @Query(sort: \Trade.closeDate, order: .forward) private var trades: [Trade]
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.tickColorScheme) private var tickColorScheme
     @Bindable private var preferences = AppPreferences.shared
     @State private var viewModel = StatsViewModel()
 
@@ -50,11 +51,10 @@ struct StatsView: View {
                 }
                 .padding(20)
             }
-            .background(ThemePalette.background.ignoresSafeArea(edges: [.top, .horizontal]))
+            .background(ThemePalette.background(for: tickColorScheme).ignoresSafeArea(edges: [.top, .horizontal]))
             .navigationTitle(preferences.t(.statsTitle))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(ThemePalette.background, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .tickNavigationBar()
             .alert(preferences.t(.statsResetMonthTitle), isPresented: $viewModel.showResetMonthConfirmation) {
                 Button(preferences.t(.statsResetAction), role: .destructive, action: resetMonthData)
                 Button(preferences.t(.cancel), role: .cancel) {}
@@ -113,7 +113,7 @@ struct StatsView: View {
             }
         }
         .padding(16)
-        .background(ThemePalette.cardBackground)
+        .background(ThemePalette.cardBackground(for: tickColorScheme))
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
@@ -162,7 +162,7 @@ struct StatsView: View {
             .disabled(fullResetCandidates.isEmpty)
         }
         .padding(16)
-        .background(ThemePalette.cardBackground)
+        .background(ThemePalette.cardBackground(for: tickColorScheme))
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
@@ -223,7 +223,7 @@ struct StatsView: View {
                     }
                     .chartPlotStyle { plot in
                         plot
-                            .background(ThemePalette.cardBackground.opacity(0.35))
+                            .background(ThemePalette.cardBackground(for: tickColorScheme).opacity(0.35))
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
                 }
@@ -231,7 +231,7 @@ struct StatsView: View {
             .frame(height: 240)
             .frame(maxWidth: .infinity)
             .padding(16)
-            .background(ThemePalette.cardBackground)
+            .background(ThemePalette.cardBackground(for: tickColorScheme))
             .clipShape(RoundedRectangle(cornerRadius: 16))
         }
     }
@@ -318,6 +318,8 @@ struct StatsView: View {
 }
 
 private struct MetricCard: View {
+    @Environment(\.tickColorScheme) private var tickColorScheme
+
     let title: String
     let value: String
     let valueColor: Color
@@ -336,7 +338,7 @@ private struct MetricCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(ThemePalette.cardBackground)
+        .background(ThemePalette.cardBackground(for: tickColorScheme))
         .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 }

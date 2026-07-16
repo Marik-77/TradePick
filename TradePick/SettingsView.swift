@@ -38,6 +38,7 @@ enum ReminderSettingsStorage {
 
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.tickColorScheme) private var tickColorScheme
     @Environment(AuthService.self) private var authService
     @Environment(BiometricManager.self) private var biometricManager
     @Environment(CloudSyncManager.self) private var cloudSyncManager
@@ -90,7 +91,7 @@ struct SettingsView: View {
 
     var body: some View {
         ZStack {
-            ThemePalette.background.ignoresSafeArea()
+            ThemePalette.background(for: tickColorScheme).ignoresSafeArea()
 
             Form {
                 Section {
@@ -257,8 +258,7 @@ struct SettingsView: View {
         }
         .navigationTitle(preferences.t(.settingsTitle))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(ThemePalette.background, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .tickNavigationBar()
         .task {
             await applyNotificationSchedule()
             await cloudSyncManager.refreshAccountStatus(showWarningOnFailure: false)

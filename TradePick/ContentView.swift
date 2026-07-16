@@ -10,6 +10,7 @@ import SwiftData
 
 struct ContentView: View {
     @Bindable private var navigation = AppNavigation.shared
+    @Environment(\.tickColorScheme) private var tickColorScheme
     @State private var showSettings = false
 
     var body: some View {
@@ -29,7 +30,7 @@ struct ContentView: View {
                 showSettings = true
             }
         }
-        .background(ThemePalette.background)
+        .background(ThemePalette.background(for: tickColorScheme))
         .sheet(isPresented: $showSettings) {
             NavigationStack {
                 SettingsView()
@@ -49,6 +50,7 @@ struct ContentView: View {
 
 private struct JournalHomeView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.tickColorScheme) private var tickColorScheme
     @Bindable private var preferences = AppPreferences.shared
     @Query(sort: \Trade.closeDate, order: .reverse) private var allTrades: [Trade]
 
@@ -130,7 +132,7 @@ private struct JournalHomeView: View {
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottom) {
-                ThemePalette.background.ignoresSafeArea(edges: [.top, .horizontal])
+                ThemePalette.background(for: tickColorScheme).ignoresSafeArea(edges: [.top, .horizontal])
 
                 VStack(spacing: 0) {
                     topBar
@@ -158,8 +160,7 @@ private struct JournalHomeView: View {
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(ThemePalette.background, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .tickNavigationBar()
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     journalHeaderTitle
@@ -339,7 +340,7 @@ private struct JournalHomeView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .background(ThemePalette.cardBackground)
+        .background(ThemePalette.cardBackground(for: tickColorScheme))
         .clipShape(RoundedRectangle(cornerRadius: 10))
         .padding(.horizontal, 20)
         .padding(.bottom, 8)
@@ -386,7 +387,7 @@ private struct JournalHomeView: View {
                 }
             }
             .padding(12)
-            .background(ThemePalette.cardBackground)
+            .background(ThemePalette.cardBackground(for: tickColorScheme))
             .clipShape(RoundedRectangle(cornerRadius: 10))
         }
         .frame(maxWidth: .infinity)
@@ -439,6 +440,7 @@ private struct JournalHomeView: View {
 
 struct TradesListView: View {
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.tickColorScheme) private var tickColorScheme
     @Query private var trades: [Trade]
     @Bindable private var preferences = AppPreferences.shared
 
@@ -510,7 +512,7 @@ struct TradesListView: View {
                             )
 
                             Rectangle()
-                                .fill(ThemePalette.background)
+                                .fill(ThemePalette.background(for: tickColorScheme))
                                 .frame(height: 1)
                         }
 
@@ -632,7 +634,7 @@ struct TradesListView: View {
         .textCase(.uppercase)
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
-        .background(ThemePalette.background)
+        .background(ThemePalette.background(for: tickColorScheme))
         .contentShape(Rectangle())
         .onTapGesture {
             if isSelectionMode {
@@ -722,6 +724,8 @@ struct TradeTableRow: View {
 }
 
 private struct SelectableTradeRow: View {
+    @Environment(\.tickColorScheme) private var tickColorScheme
+
     let trade: Trade
     let isSelectionMode: Bool
     let isSelected: Bool
@@ -746,7 +750,7 @@ private struct SelectableTradeRow: View {
             }
             .padding(.leading, isSelectionMode ? 12 : 0)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(ThemePalette.cardBackground)
+            .background(ThemePalette.cardBackground(for: tickColorScheme))
             .overlay {
                 if isSelectionMode && isSelected {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)

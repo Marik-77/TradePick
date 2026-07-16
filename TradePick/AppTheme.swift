@@ -34,39 +34,67 @@ enum AppTheme: String, CaseIterable, Identifiable, Codable {
     }
 }
 
+private struct TickColorSchemeKey: EnvironmentKey {
+    static let defaultValue: ColorScheme = .light
+}
+
+extension EnvironmentValues {
+    var tickColorScheme: ColorScheme {
+        get { self[TickColorSchemeKey.self] }
+        set { self[TickColorSchemeKey.self] = newValue }
+    }
+}
+
 enum ThemePalette {
-    static let background = Color.adaptive(
-        light: Color(red: 0.95, green: 0.95, blue: 0.97),
-        dark: Color(red: 0.10, green: 0.10, blue: 0.12)
-    )
-    static let cardBackground = Color.adaptive(
-        light: Color(red: 1.0, green: 1.0, blue: 1.0),
-        dark: Color(red: 0.14, green: 0.14, blue: 0.16)
-    )
+    static func background(for scheme: ColorScheme) -> Color {
+        scheme == .dark
+            ? Color(red: 0.10, green: 0.10, blue: 0.12)
+            : Color(red: 0.95, green: 0.95, blue: 0.97)
+    }
+
+    static func cardBackground(for scheme: ColorScheme) -> Color {
+        scheme == .dark
+            ? Color(red: 0.14, green: 0.14, blue: 0.16)
+            : Color(red: 1.0, green: 1.0, blue: 1.0)
+    }
+
     static let secondaryText = Color.secondary
     static let profitGreen = Color(red: 0.20, green: 0.95, blue: 0.55)
     static let lossRed = Color(red: 0.95, green: 0.35, blue: 0.38)
     static let accentGreen = Color(red: 0.15, green: 0.85, blue: 0.45)
-    static let tabBarBackground = Color.adaptive(
-        light: Color(red: 0.98, green: 0.98, blue: 0.99),
-        dark: Color(red: 0.98, green: 0.98, blue: 0.99)
-    )
-    static let tabBarBorder = Color.adaptive(
-        light: Color(red: 0.82, green: 0.84, blue: 0.88),
-        dark: Color(red: 0.82, green: 0.84, blue: 0.88)
-    )
-    static let tabBarInactive = Color.adaptive(
-        light: Color(red: 0.42, green: 0.44, blue: 0.48),
-        dark: Color(red: 0.42, green: 0.44, blue: 0.48)
-    )
+
+    static func tabBarBackground(for scheme: ColorScheme) -> Color {
+        scheme == .dark
+            ? Color(red: 0.98, green: 0.98, blue: 0.99)
+            : Color(red: 0.98, green: 0.98, blue: 0.99)
+    }
+
+    static func tabBarBorder(for scheme: ColorScheme) -> Color {
+        scheme == .dark
+            ? Color(red: 0.82, green: 0.84, blue: 0.88)
+            : Color(red: 0.82, green: 0.84, blue: 0.88)
+    }
+
+    static func tabBarInactive(for scheme: ColorScheme) -> Color {
+        scheme == .dark
+            ? Color(red: 0.42, green: 0.44, blue: 0.48)
+            : Color(red: 0.42, green: 0.44, blue: 0.48)
+    }
 }
 
-private extension Color {
-    static func adaptive(light: Color, dark: Color) -> Color {
-        Color(
-            uiColor: UIColor { traits in
-                traits.userInterfaceStyle == .dark ? UIColor(dark) : UIColor(light)
-            }
-        )
+private struct TickNavigationBarModifier: ViewModifier {
+    @Environment(\.tickColorScheme) private var tickColorScheme
+
+    func body(content: Content) -> some View {
+        content
+            .toolbarBackground(ThemePalette.background(for: tickColorScheme), for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarColorScheme(tickColorScheme, for: .navigationBar)
+    }
+}
+
+extension View {
+    func tickNavigationBar() -> some View {
+        modifier(TickNavigationBarModifier())
     }
 }
