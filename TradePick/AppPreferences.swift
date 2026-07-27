@@ -11,6 +11,7 @@ enum AppSettingsStorage {
     static let currencyKey = "appCurrency"
     static let languageKey = "appLanguage"
     static let themeKey = "selectedTheme"
+    static let annualInflationPercentKey = "annualInflationPercent"
 }
 
 enum AppCurrency: String, CaseIterable, Identifiable, Codable {
@@ -84,6 +85,17 @@ final class AppPreferences {
         }
     }
 
+    var annualInflationPercent: Double {
+        didSet {
+            let clamped = min(max(annualInflationPercent, 0), 100)
+            if clamped != annualInflationPercent {
+                annualInflationPercent = clamped
+                return
+            }
+            UserDefaults.standard.set(clamped, forKey: AppSettingsStorage.annualInflationPercentKey)
+        }
+    }
+
     private init() {
         let defaults = UserDefaults.standard
         currency = AppCurrency(rawValue: defaults.string(forKey: AppSettingsStorage.currencyKey) ?? "")
@@ -92,6 +104,9 @@ final class AppPreferences {
             ?? .ru
         selectedTheme = AppTheme(rawValue: defaults.string(forKey: AppSettingsStorage.themeKey) ?? "")
             ?? .system
+
+        let storedInflation = defaults.object(forKey: AppSettingsStorage.annualInflationPercentKey) as? Double
+        annualInflationPercent = storedInflation ?? InflationBenchmarkService.defaultAnnualPercent
     }
 
     func t(_ key: L10nKey) -> String {

@@ -62,6 +62,14 @@ enum ThemePalette {
     static let profitGreen = Color(red: 0.20, green: 0.95, blue: 0.55)
     static let lossRed = Color(red: 0.95, green: 0.35, blue: 0.38)
     static let accentGreen = Color(red: 0.15, green: 0.85, blue: 0.45)
+    static let lossPink = Color(red: 0.98, green: 0.55, blue: 0.65)
+    static let portfolioBlue = Color(red: 0.30, green: 0.56, blue: 0.95)
+
+    static func portfolioBlueMuted(for scheme: ColorScheme) -> Color {
+        scheme == .dark
+            ? Color(red: 0.22, green: 0.34, blue: 0.52)
+            : Color(red: 0.74, green: 0.84, blue: 0.98)
+    }
 
     static func tabBarBackground(for scheme: ColorScheme) -> Color {
         scheme == .dark

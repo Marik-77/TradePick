@@ -120,6 +120,38 @@ enum L10nKey {
     case statsResetAllTitle
     case statsResetAllMessage
     case statsResetAction
+    case statsRestoreDataSection
+    case statsRestoreMonth
+    case statsRestoreDay
+    case statsRestoreAll
+    case statsRestoreMonthTitle
+    case statsRestoreMonthMessage
+    case statsRestoreDayTitle
+    case statsRestoreDayMessage
+    case statsRestoreAllTitle
+    case statsRestoreAllMessage
+    case statsRestoreAction
+    case statsResetFilters
+    case statsFullscreenChart
+    case statsChartPinchHint
+    case statsProfitabilityTitle
+    case statsPortfolioBlockTitle
+    case statsByMonths
+    case statsProfitForMonth
+    case statsAboveInflation
+    case statsBelowInflation
+    case statsAboveMoex
+    case statsBelowMoex
+    case statsComparisonsLoading
+    case statsDataAsOf
+    case statsBalanceAsOf
+    case statsHowProfitabilityCalculated
+    case statsProfitabilityInfoTitle
+    case statsProfitabilityInfoMessage
+    case settingsAnnualInflation
+    case settingsAnnualInflationFooter
+    case statsDeposits
+    case statsWithdrawals
     case heatmapTab
     case heatmapTitle
     case heatmapLegendProfit
@@ -269,6 +301,38 @@ enum L10n {
         case .statsResetAllTitle: "Сбросить всю статистику?"
         case .statsResetAllMessage: "Все сделки исчезнут из статистики, но останутся в дневнике."
         case .statsResetAction: "Сбросить"
+        case .statsRestoreDataSection: "Восстановление статистики"
+        case .statsRestoreMonth: "Восстановить за месяц"
+        case .statsRestoreDay: "Восстановить за день"
+        case .statsRestoreAll: "Восстановить полностью"
+        case .statsRestoreMonthTitle: "Восстановить статистику за месяц?"
+        case .statsRestoreMonthMessage: "Сделки за выбранный месяц снова появятся в статистике."
+        case .statsRestoreDayTitle: "Восстановить статистику за день?"
+        case .statsRestoreDayMessage: "Сделки за выбранный день снова появятся в статистике."
+        case .statsRestoreAllTitle: "Восстановить всю статистику?"
+        case .statsRestoreAllMessage: "Все скрытые сделки снова появятся в статистике."
+        case .statsRestoreAction: "Восстановить"
+        case .statsResetFilters: "Сбросить фильтры"
+        case .statsFullscreenChart: "График"
+        case .statsChartPinchHint: "Сведите или разведите пальцы для масштаба, проведите для прокрутки"
+        case .statsProfitabilityTitle: "Доходность"
+        case .statsPortfolioBlockTitle: "Статистика"
+        case .statsByMonths: "По месяцам"
+        case .statsProfitForMonth: "%@ за %@"
+        case .statsAboveInflation: "Выше инфляции на %@"
+        case .statsBelowInflation: "Ниже инфляции на %@"
+        case .statsAboveMoex: "Выше индекса МосБиржи на %@"
+        case .statsBelowMoex: "Ниже индекса МосБиржи на %@"
+        case .statsComparisonsLoading: "Загружаем сравнение с рынком..."
+        case .statsDataAsOf: "Данные на %@"
+        case .statsBalanceAsOf: "на %@"
+        case .statsHowProfitabilityCalculated: "Как считается доходность"
+        case .statsProfitabilityInfoTitle: "Как считается доходность"
+        case .statsProfitabilityInfoMessage: "Доходность за месяц — это отношение прибыли от сделок к балансу на начало месяца. Инфляция берётся из годового показателя в настройках и пересчитывается на текущий период. Индекс МосБиржи (IMOEX) загружается из MOEX ISS API."
+        case .settingsAnnualInflation: "Годовая инфляция"
+        case .settingsAnnualInflationFooter: "Используется для сравнения доходности портфеля с инфляцией в блоке статистики."
+        case .statsDeposits: "Пополнения"
+        case .statsWithdrawals: "Выводы"
         case .heatmapTab: "Календарь"
         case .heatmapTitle: "Календарь P/L"
         case .heatmapLegendProfit: "Прибыль"
@@ -409,6 +473,38 @@ enum L10n {
         case .statsResetAllTitle: "Reset all statistics?"
         case .statsResetAllMessage: "All trades will be hidden from statistics but remain in the journal."
         case .statsResetAction: "Reset"
+        case .statsRestoreDataSection: "Restore Statistics"
+        case .statsRestoreMonth: "Restore Month"
+        case .statsRestoreDay: "Restore Day"
+        case .statsRestoreAll: "Restore All"
+        case .statsRestoreMonthTitle: "Restore statistics for this month?"
+        case .statsRestoreMonthMessage: "Trades for the selected month will appear in statistics again."
+        case .statsRestoreDayTitle: "Restore statistics for this day?"
+        case .statsRestoreDayMessage: "Trades for the selected day will appear in statistics again."
+        case .statsRestoreAllTitle: "Restore all statistics?"
+        case .statsRestoreAllMessage: "All hidden trades will appear in statistics again."
+        case .statsRestoreAction: "Restore"
+        case .statsResetFilters: "Reset Filters"
+        case .statsFullscreenChart: "Chart"
+        case .statsChartPinchHint: "Pinch to zoom, swipe to scroll"
+        case .statsProfitabilityTitle: "Profitability"
+        case .statsPortfolioBlockTitle: "Statistics"
+        case .statsByMonths: "By months"
+        case .statsProfitForMonth: "%@ for %@"
+        case .statsAboveInflation: "Above inflation by %@"
+        case .statsBelowInflation: "Below inflation by %@"
+        case .statsAboveMoex: "Above MOEX index by %@"
+        case .statsBelowMoex: "Below MOEX index by %@"
+        case .statsComparisonsLoading: "Loading market comparison..."
+        case .statsDataAsOf: "Data as of %@"
+        case .statsBalanceAsOf: "as of %@"
+        case .statsHowProfitabilityCalculated: "How profitability is calculated"
+        case .statsProfitabilityInfoTitle: "How profitability is calculated"
+        case .statsProfitabilityInfoMessage: "Monthly profitability is trading profit divided by the opening balance for the month. Inflation uses the annual rate from Settings, prorated to the current period. The MOEX index (IMOEX) is loaded from the MOEX ISS API."
+        case .settingsAnnualInflation: "Annual inflation"
+        case .settingsAnnualInflationFooter: "Used to compare portfolio returns with inflation in the statistics block."
+        case .statsDeposits: "Deposits"
+        case .statsWithdrawals: "Withdrawals"
         case .heatmapTab: "Calendar"
         case .heatmapTitle: "P/L Calendar"
         case .heatmapLegendProfit: "Profit"

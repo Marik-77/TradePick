@@ -123,8 +123,26 @@ struct SettingsView: View {
                     .onChange(of: preferences.currency) { _, _ in
                         WidgetSnapshotSync.update(from: modelContext)
                     }
+
+                    HStack {
+                        Text(preferences.t(.settingsAnnualInflation))
+                        Spacer()
+                        TextField(
+                            "8.5",
+                            value: $preferences.annualInflationPercent,
+                            format: .number.precision(.fractionLength(1))
+                        )
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(.trailing)
+                        .frame(maxWidth: 72)
+                        Text("%")
+                            .foregroundStyle(ThemePalette.secondaryText)
+                    }
                 } header: {
                     Text(preferences.t(.appearanceSection))
+                } footer: {
+                    Text(preferences.t(.settingsAnnualInflationFooter))
+                        .font(.footnote)
                 }
 
                 Section {

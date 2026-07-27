@@ -71,6 +71,14 @@ final class TradeService {
         saveChanges()
     }
 
+    func restoreTradesInStats(_ trades: [Trade]) {
+        guard !trades.isEmpty else { return }
+        for trade in trades where trade.excludedFromStats {
+            trade.excludedFromStats = false
+        }
+        saveChanges()
+    }
+
     func fetchAllTrades() throws -> [Trade] {
         let descriptor = FetchDescriptor<Trade>(
             sortBy: [SortDescriptor(\.closeDate, order: .reverse)]

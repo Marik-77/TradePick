@@ -36,13 +36,6 @@
 		};
 /* End PBXContainerItemProxy section */
 
-/* Begin PBXFileReference section */
-		3E623A5D2FF7AC8800DBE230 /* TradePick.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TradePick.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		3E623A6C2FF7AC8900DBE230 /* TradePickTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TradePickTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		3E623A762FF7AC8900DBE230 /* TradePickUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TradePickUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		3E623B012FF7AC8900DBE231 /* TickWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TickWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-/* End PBXFileReference section */
-
 /* Begin PBXCopyFilesBuildPhase section */
 		3E623B082FF7AC8900DBE231 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -56,6 +49,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		3E623A5D2FF7AC8800DBE230 /* TradePick.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TradePick.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E623A6C2FF7AC8900DBE230 /* TradePickTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TradePickTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E623A762FF7AC8900DBE230 /* TradePickUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TradePickUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E623B012FF7AC8900DBE231 /* TickWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TickWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
 		3E5DF4192FFB056200B9E670 /* Exceptions for "TradePick" folder in "TradePick" target */ = {
